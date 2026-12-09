@@ -1,0 +1,6 @@
+Formatted lib/main.dart
+Formatted lib/screens/kiosk_screen.dart
+Formatted lib/theme/kiosk_style.dart
+Formatted test/widget_test.dart
+Formatted 8 files (4 changed) in 0.22 seconds.
+format exit=0

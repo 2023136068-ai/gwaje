@@ -1,5 +1,5 @@
-00:00 +0: loading /workspace/work/week11/week10/test/golden_test.dart
-00:00 +0: AC1~AC4 화면을 캡처한다
-00:01 +1: AC5 10초 전 안내와 처음 화면 복귀를 캡처한다
-00:01 +2: All tests passed!
-golden_update exit=0
+00:00 +0: loading /workspace/work/cafe/week10/test/golden_test.dart
+00:00 +0: AC1~AC4 일반 모드 화면을 캡처한다
+00:01 +1: AC5 실버 모드 메뉴 화면을 캡처한다
+00:01 +2: AC6 10초 전 복귀 안내를 캡처한다
+00:01 +3: All tests passed!
