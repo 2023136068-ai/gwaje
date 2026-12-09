@@ -1,0 +1,64 @@
+00:00 +0: loading /workspace/work/fixw3/week3/test/widget_test.dart
+test/study_goal_test.dart:7:20: Error: Method not found: 'StudyGoal'.
+      final goal = StudyGoal('Dart 객체지향');
+                   ^^^^^^^^^
+test/study_goal_test.dart:17:20: Error: Method not found: 'StudyGoal'.
+      final goal = StudyGoal('  Dart 객체지향  ');
+                   ^^^^^^^^^
+00:00 +0 -1: loading /workspace/work/fixw3/week3/test/study_goal_test.dart [E]
+  Failed to load "/workspace/work/fixw3/week3/test/study_goal_test.dart":
+  Compilation failed for testPath=/workspace/work/fixw3/week3/test/study_goal_test.dart: test/study_goal_test.dart:7:20: Error: Method not found: 'StudyGoal'.
+        final goal = StudyGoal('Dart 객체지향');
+                     ^^^^^^^^^
+  test/study_goal_test.dart:17:20: Error: Method not found: 'StudyGoal'.
+        final goal = StudyGoal('  Dart 객체지향  ');
+                     ^^^^^^^^^
+  .
+00:00 +0 -2: loading /workspace/work/fixw3/week3/test/widget_test.dart [E]
+  Error: The Dart compiler exited unexpectedly.
+  package:flutter_tools/src/base/common.dart 36:3  throwToolExit
+  package:flutter_tools/src/compile.dart 1029:11   DefaultResidentCompiler._compile.<fn>
+  dart:async/future_impl.dart 961:45               Future._propagateToListeners.handleValueCallback
+  dart:async/future_impl.dart 990:13               Future._propagateToListeners
+  dart:async/future_impl.dart 874:9                Future._propagateToListeners
+  dart:async/future_impl.dart 732:5                Future._completeWithValue
+  dart:async/future_impl.dart 816:7                Future._asyncCompleteWithValue.<fn>
+  dart:async/zone.dart 474:14                      Zone.runGuarded
+  dart:async/zone.dart 604:18                      Zone.bindCallbackGuarded.<fn>
+  dart:async/schedule_microtask.dart 40:35         _microtaskLoop
+  dart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop
+  dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
+  dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
+  
+00:00 +0 -2: /workspace/work/fixw3/week3/test/widget_test.dart: Counter increments smoke test
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "0": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///workspace/work/fixw3/week3/test/widget_test.dart:19:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///workspace/work/fixw3/week3/test/widget_test.dart line 19
+The test description was:
+  Counter increments smoke test
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:00 +0 -3: /workspace/work/fixw3/week3/test/widget_test.dart: Counter increments smoke test [E]
+  Test failed. See exception logs above.
+  The test description was: Counter increments smoke test
+  
+00:00 +0 -3: Some tests failed.
+
+Failing tests:
+  /workspace/work/fixw3/week3/test/study_goal_test.dart: loading /workspace/work/fixw3/week3/test/study_goal_test.dart
+  /workspace/work/fixw3/week3/test/widget_test.dart: Counter increments smoke test
+  /workspace/work/fixw3/week3/test/widget_test.dart: loading /workspace/work/fixw3/week3/test/widget_test.dart

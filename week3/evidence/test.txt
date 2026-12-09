@@ -1,0 +1,5 @@
+00:00 +0: loading /workspace/work/fixw3/week3/test/widget_test.dart
+00:00 +0: /workspace/work/fixw3/week3/test/widget_test.dart: Study Goal Lab home renders
+00:00 +1: /workspace/work/fixw3/week3/test/widget_test.dart: Study Goal Lab home renders
+00:00 +2: /workspace/work/fixw3/week3/test/widget_test.dart: Study Goal Lab home renders
+00:00 +3: All tests passed!

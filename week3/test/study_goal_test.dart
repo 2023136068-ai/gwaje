@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:week03_goal_lab/main.dart';
+import 'package:week03_goal_lab/study_goal_app.dart';
 
 void main() {
   group('StudyGoal', () {

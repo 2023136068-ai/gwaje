@@ -61,27 +61,29 @@
 
 ---
 
-## 5. 🔍 정적 분석 결과
+## 5. 🔍 정적 분석·테스트 결과
 
 * **실행 일시:** 2026-12-09 (KST)
 * **실행 환경:** Flutter 3.50.2 (stable) / Dart 3.14.2, Linux 컨테이너
-* **실행 명령:** `flutter pub get` → `flutter analyze` (week3 디렉터리에서 순서대로 실행)
-* **종료 코드:** `flutter pub get` **0**, `flutter analyze` **1**
-* **검출 건수:** error **2** / warning **1** / info **3** (합계 6건)
+* **실행 명령:** `flutter pub get` → `flutter analyze` → `flutter test` (week3 디렉터리에서 순서대로 실행)
+* **종료 코드:** `flutter pub get` **0**, `flutter analyze` **1**(남은 warning/info 때문에 1, error는 0), `flutter test` **0**
+* **검출 건수:** error **0** / warning **1** / info **2** (합계 3건)
 
 | 구분 | 위치 | 내용 |
 |---|---|---|
-| error | `test/study_goal_test.dart:7:20` | `undefined_function` — `StudyGoal`이 정의되지 않음 |
-| error | `test/study_goal_test.dart:17:20` | `undefined_function` — `StudyGoal`이 정의되지 않음 |
 | warning | `analysis_options.yaml:10:10` | `include_file_not_found` — `package:flutter_lints/flutter.yaml`을 찾을 수 없음 |
 | info | `lib/main.dart:1:1` | `deprecated_member_use` — `package:flutter/material.dart`가 deprecated (대체: `package:material_ui/material_ui.dart`) |
 | info | `lib/study_goal_app.dart:1:1` | `deprecated_member_use` — 위와 같음 |
-| info | `test/widget_test.dart:8:1` | `deprecated_member_use` — 위와 같음 |
+
+* **테스트 결과:** `flutter test` — 3건 모두 통과(`All tests passed!`, 종료 코드 0). `test/study_goal_test.dart`의 `StudyGoal` 단정 2건과 `test/widget_test.dart`의 홈 화면 스모크 1건입니다.
 
 * **해석**
   * `pubspec.yaml`의 SDK 제약이 `^3.13.3`이라 이 환경(Dart 3.14.2)에서 의존성 해석이 그대로 성공했습니다(`Changed 4 dependencies!`). SDK 제약 때문에 `pub get`이 실패한 주차는 없습니다.
-  * error 2건은 앱 본체(`lib/`)가 아니라 테스트 파일 `test/study_goal_test.dart`에서 `StudyGoal`을 찾지 못한 것입니다. `lib/` 쪽에는 error가 없고, 이번 작업은 기록이므로 코드는 수정하지 않았습니다.
+  * 이전 기록의 error 2건(`test/study_goal_test.dart:7:20`, `17:20` — `undefined_function` `StudyGoal`)은 `StudyGoal` 클래스가 `lib/study_goal_app.dart`에 있는데 테스트가 `package:week03_goal_lab/main.dart`를 import해서 생긴 것입니다. 테스트의 import만 `package:week03_goal_lab/study_goal_app.dart`로 고쳐 해소했고, 단정문과 기대값은 손대지 않았습니다.
+  * `test/widget_test.dart`는 앱과 무관한 Flutter 기본 카운터 테스트라 실패했습니다(카운터 `0`을 찾지 못함). 앱의 실제 홈(`MyApp` → `StudyGoalScreen`)이 뜨는지만 확인하는 최소 스모크 테스트로 **교체**했습니다. 삭제하지 않은 이유는, 이 주차 과제에서 “홈 화면이 정상적으로 뜬다”는 확인이 기본 카운터 테스트보다 근거로 남는 값이 있다고 판단했기 때문입니다.
   * warning은 이 주차 `pubspec.yaml`에 `flutter_lints` 의존성이 없어 `analysis_options.yaml`의 include가 해석되지 않은 것입니다(`pubspec.yaml`은 고치지 않음).
   * info는 현재 SDK가 `package:flutter/material.dart`를 deprecated로 표시하는 정상 동작입니다. 코드를 고쳐 없애지 않고 사실대로 적었습니다.
-* **원문 기록:** [`evidence/analyze.txt`](./evidence/analyze.txt) · [`evidence/analyze-exit.txt`](./evidence/analyze-exit.txt) · [`evidence/pub-get.txt`](./evidence/pub-get.txt) · [`evidence/pub-get-exit.txt`](./evidence/pub-get-exit.txt) · [`evidence/environment.txt`](./evidence/environment.txt)
+* **수정 이력:** 테스트 파일 import 오류를 2026-12-09에 수정했습니다. 근거는 커밋 `fix: correct week3 test import and record verify results`(`week3/test/study_goal_test.dart`, `week3/test/widget_test.dart` 변경 + `week3/evidence/` 로그)입니다.
+* **원문 기록(수정 후):** [`evidence/analyze.txt`](./evidence/analyze.txt) · [`evidence/analyze-exit.txt`](./evidence/analyze-exit.txt) · [`evidence/test.txt`](./evidence/test.txt) · [`evidence/test-exit.txt`](./evidence/test-exit.txt)
+* **원문 기록(수정 전, 보존):** [`evidence/analyze-before-fix.txt`](./evidence/analyze-before-fix.txt) · [`evidence/analyze-exit-before-fix.txt`](./evidence/analyze-exit-before-fix.txt) · [`evidence/test-before-fix.txt`](./evidence/test-before-fix.txt) · [`evidence/test-exit-before-fix.txt`](./evidence/test-exit-before-fix.txt)
 * **참고:** `flutter pub get` 실행 중 `pubspec.lock`의 해석 버전만 로컬에서 갱신되었고, 코드와 `pubspec.yaml`은 수정하지 않았습니다. 실기기 화면 실행은 별도입니다.

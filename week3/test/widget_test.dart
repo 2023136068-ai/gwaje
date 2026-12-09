@@ -1,30 +1,16 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// Week 03 앱(main.dart의 MyApp)이 실제로 뜨는지만 확인하는 최소 스모크 테스트입니다.
+// Flutter 기본 카운터 테스트는 이 앱과 무관해 실패하므로 앱 홈 화면 기준으로 교체했습니다.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:week03_goal_lab/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Study Goal Lab home renders', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // 앱바 제목과 목록이 비었을 때의 안내 문구가 보이면 홈 화면이 정상적으로 뜬 것.
+    expect(find.text('Study Goal Lab'), findsOneWidget);
+    expect(find.text('등록된 목표가 없습니다.'), findsOneWidget);
   });
 }
