@@ -81,6 +81,8 @@ flutter test
 | `flutter analyze --no-fatal-infos` | **0** | 같은 info 3건을 출력하되 종료 코드 0 | `evidence/analyze-no-fatal-infos.txt`, `evidence/analyze-no-fatal-infos-exit.txt` |
 | `flutter test` | **0** | **9개 테스트 모두 통과** (제공 3개 + golden 6개) | `evidence/test.txt`, `evidence/test-exit.txt` |
 
+푸시한 커밋(`f8299c3`)을 **새로 클론해 같은 명령을 다시 실행**하여 위 결과가 저장소의 코드에서도 그대로 나오는 것을 확인했다(2026-12-09). 저장된 golden PNG도 재렌더 결과와 일치해 비교가 통과했다.
+
 * analyze 원문(요약 없이):
 
 ```text
