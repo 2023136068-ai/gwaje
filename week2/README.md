@@ -53,3 +53,25 @@
 | **행동** | Windows 사용자 환경 변수에 공식 Flutter 미러 서버(`https://pub.flutter-io.cn`)를 설정하고 `flutter clean` 후 `flutter pub get`을 재실행했습니다. |
 | **결과** | 패키지가 정상 수신되어 `Got dependencies!`를 확인했고, `flutter run -d chrome`으로 앱 화면 출력에 성공했습니다. |
 | **다음** | 3주차에 진행될 Flutter 프로젝트 디렉터리 내부 구조와 요구사항 컨텍스트 설계를 미리 살펴볼 예정입니다. |
+
+---
+
+## 5. 🔍 정적 분석 결과
+
+* **실행 일시:** 2026-12-09 (KST)
+* **실행 환경:** Flutter 3.50.2 (stable) / Dart 3.14.2, Linux 컨테이너
+* **실행 명령:** `flutter pub get` → `flutter analyze` (week2 디렉터리에서 순서대로 실행)
+* **종료 코드:** `flutter pub get` **0**, `flutter analyze` **1**
+* **검출 건수:** error **0** / warning **1** / info **1** (합계 2건)
+
+| 구분 | 위치 | 내용 |
+|---|---|---|
+| warning | `analysis_options.yaml:1:10` | `include_file_not_found` — `package:flutter_lints/flutter.yaml`을 찾을 수 없음 |
+| info | `lib/main.dart:1:1` | `deprecated_member_use` — `package:flutter/material.dart`가 deprecated (대체: `package:material_ui/material_ui.dart`) |
+
+* **해석**
+  * `pubspec.yaml`의 SDK 제약이 `^3.13.3`이라 이 환경(Dart 3.14.2)에서 의존성 해석이 그대로 성공했습니다(`Changed 25 dependencies!`). SDK 제약 때문에 `pub get`이 실패한 주차는 없습니다.
+  * warning은 이 주차 `pubspec.yaml`에서 `flutter_lints` 의존성이 주석 처리되어 있어 `analysis_options.yaml`의 include가 해석되지 않은 것입니다. 지시에 따라 `pubspec.yaml`은 고치지 않았습니다.
+  * info는 현재 SDK가 `package:flutter/material.dart`를 deprecated로 표시하는 정상 동작입니다. 코드를 고쳐 없애지 않고 사실대로 적었습니다(코드 수정 없음).
+* **원문 기록:** [`evidence/analyze.txt`](./evidence/analyze.txt) · [`evidence/analyze-exit.txt`](./evidence/analyze-exit.txt) · [`evidence/pub-get.txt`](./evidence/pub-get.txt) · [`evidence/pub-get-exit.txt`](./evidence/pub-get-exit.txt) · [`evidence/environment.txt`](./evidence/environment.txt)
+* **참고:** `flutter pub get` 실행 중 `pubspec.lock`의 해석 버전만 로컬에서 갱신되었고, 코드와 `pubspec.yaml`은 수정하지 않았습니다. 실기기 화면 실행은 별도입니다.

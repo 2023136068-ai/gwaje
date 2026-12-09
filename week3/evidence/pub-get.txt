@@ -1,0 +1,11 @@
+Resolving dependencies...
+Downloading packages...
++ listen 1.0.1
+  material_color_utilities 0.13.0 (0.13.1 available)
+> meta 1.19.0 (was 1.18.3)
+> test_api 0.7.14 (was 0.7.12) (0.7.16 available)
+> vector_math 2.4.4 (was 2.4.0)
+  vm_service 15.3.0 (15.4.0 available)
+Changed 4 dependencies!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.

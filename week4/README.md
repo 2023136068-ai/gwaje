@@ -51,3 +51,22 @@
 ## 5. `flutter analyze` 결과 및 Git 기록
 
 ### 🔍 정적 분석 결과
+
+* **실행 일시:** 2026-12-09 (KST)
+* **실행 환경:** Flutter 3.50.2 (stable) / Dart 3.14.2, Linux 컨테이너
+* **실행 명령:** `flutter pub get` → `flutter analyze` (week4 디렉터리에서 순서대로 실행)
+* **종료 코드:** `flutter pub get` **0**, `flutter analyze` **1**
+* **검출 건수:** error **0** / warning **0** / info **2** (합계 2건)
+
+| 구분 | 위치 | 내용 |
+|---|---|---|
+| info | `lib/main.dart:1:1` | `deprecated_member_use` — `package:flutter/material.dart`가 deprecated (대체: `package:material_ui/material_ui.dart`) |
+| info | `test/widget_test.dart:8:1` | `deprecated_member_use` — 위와 같음 |
+
+* **해석**
+  * `pubspec.yaml`의 SDK 제약이 `^3.13.3`이라 이 환경(Dart 3.14.2)에서 의존성 해석이 그대로 성공했습니다(`Changed 4 dependencies!`). SDK 제약 때문에 `pub get`이 실패한 주차는 없습니다.
+  * error와 warning은 0건입니다. 이 주차는 `flutter_lints` 의존성이 살아 있어 `analysis_options.yaml`의 include도 정상 해석되었습니다.
+  * info 2건은 현재 SDK가 `package:flutter/material.dart`를 deprecated로 표시하는 정상 동작입니다. 코드를 고쳐 없애지 않고 사실대로 적었습니다(코드 수정 없음).
+* **원문 기록:** [`evidence/analyze.txt`](./evidence/analyze.txt) · [`evidence/analyze-exit.txt`](./evidence/analyze-exit.txt) · [`evidence/pub-get.txt`](./evidence/pub-get.txt) · [`evidence/pub-get-exit.txt`](./evidence/pub-get-exit.txt) · [`evidence/environment.txt`](./evidence/environment.txt)
+* **Git 기록:** 이 분석 결과는 `docs: add flutter analyze results for week2-week4` 커밋으로 `week2`~`week4`에 함께 추가했습니다.
+* **참고:** `flutter pub get` 실행 중 `pubspec.lock`의 해석 버전만 로컬에서 갱신되었고, 코드와 `pubspec.yaml`은 수정하지 않았습니다. 실기기 화면 실행은 별도입니다.
