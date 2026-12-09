@@ -7,7 +7,17 @@ void main() {
 
 /// SilverMode Kiosk 앱. 첫 화면은 [KioskScreen](실버 모드 메인 화면) 하나다.
 class SilverModeApp extends StatelessWidget {
-  const SilverModeApp({super.key});
+  const SilverModeApp({
+    super.key,
+    this.idleSeconds = 120,
+    this.warningSeconds = 10,
+  });
+
+  /// 제한시간(초). 테스트에서는 짧은 값으로 바꿔 확인한다.
+  final int idleSeconds;
+
+  /// 복귀 안내를 시작하는 남은 시간(초).
+  final int warningSeconds;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +32,10 @@ class SilverModeApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
       ),
-      home: const KioskScreen(),
+      home: KioskScreen(
+        idleSeconds: idleSeconds,
+        warningSeconds: warningSeconds,
+      ),
     );
   }
 }

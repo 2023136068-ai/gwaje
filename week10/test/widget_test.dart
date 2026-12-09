@@ -20,13 +20,21 @@ void main() {
   });
 
   /// 앱을 폰 크기(논리 360x667)로 띄운다. 5주차 캡처와 같은 크기다.
-  Future<void> pumpApp(WidgetTester tester) async {
+  /// [idleSeconds]·[warningSeconds]는 제한시간을 짧게 줄여 확인할 때 쓴다(기본 120·10초).
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    int idleSeconds = 120,
+    int warningSeconds = 10,
+  }) async {
     tester.view.physicalSize = const Size(1080, 2001);
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(const SilverModeApp());
-    await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      SilverModeApp(idleSeconds: idleSeconds, warningSeconds: warningSeconds),
+    );
+    // 제한시간 타이머가 1초마다 화면을 다시 그리므로 pumpAndSettle 대신 pump를 쓴다.
+    await tester.pump();
   }
 
   double fontSizeOf(WidgetTester tester, Finder finder) {
@@ -159,12 +167,14 @@ void main() {
   });
 
   group('AC3 — 일반 화면 전환', () {
-    testWidgets('일반 화면으로 바꾸면 같은 메뉴가 작은 글씨로 보이고, 다시 누르면 실버로 돌아온다', (tester) async {
+    testWidgets('일반 화면으로 바꾸면 같은 메뉴가 작은 글씨로 보이고, 다시 누르면 실버로 돌아온다', (
+      tester,
+    ) async {
       await pumpApp(tester);
       final double silverMenuNameSize = fontSizeOf(tester, find.text('불고기 덮밥'));
 
       await tester.tap(find.byKey(const Key('mode-toggle')));
-      await tester.pumpAndSettle();
+      await tester.pump();
 
       expect(find.text('메뉴 선택'), findsOneWidget);
       expect(find.text('어르신 쉬운 화면으로'), findsOneWidget);
@@ -174,7 +184,7 @@ void main() {
       expect(normalMenuNameSize, lessThan(silverMenuNameSize));
 
       await tester.tap(find.byKey(const Key('mode-toggle')));
-      await tester.pumpAndSettle();
+      await tester.pump();
 
       expect(find.text('어르신 쉬운 화면'), findsOneWidget);
       expect(fontSizeOf(tester, find.text('불고기 덮밥')), greaterThanOrEqualTo(24));
@@ -186,7 +196,7 @@ void main() {
       await tester.pump();
 
       await tester.tap(find.byKey(const Key('mode-toggle')));
-      await tester.pumpAndSettle();
+      await tester.pump();
 
       expect(find.text('선택한 메뉴: 불고기 덮밥 1개\n9,000원'), findsOneWidget);
     });
@@ -202,7 +212,7 @@ void main() {
 
       expect(find.byKey(const Key('staff-notice')), findsOneWidget);
       expect(find.text('직원을 불렀습니다'), findsOneWidget);
-    expect(find.text('잠시만 기다려 주세요'), findsOneWidget);
+      expect(find.text('잠시만 기다려 주세요'), findsOneWidget);
       expect(find.text('직원 호출됨'), findsOneWidget);
       expect(find.text('직원 도움 요청'), findsNothing);
 
@@ -214,18 +224,142 @@ void main() {
     });
   });
 
+  group('AC5 — 무입력 제한시간(120초)과 처음 화면 복귀', () {
+    testWidgets('처음에는 남은 시간 120초가 보이고 복귀 안내는 없다', (tester) async {
+      await pumpApp(tester);
+
+      expect(find.text('120초'), findsOneWidget);
+      expect(find.byKey(const Key('remaining-time')), findsOneWidget);
+      expect(find.byKey(const Key('idle-warning')), findsNothing);
+      expect(find.text('곧 처음 화면으로 돌아갑니다'), findsNothing);
+    });
+
+    testWidgets('남은 시간이 10초가 되면 곧 돌아간다는 안내가 뜨고 9초에는 아직 아니다', (tester) async {
+      await pumpApp(tester);
+
+      // 120초 → 110초: 109초 동안은 안내가 없다.
+      await tester.pump(const Duration(seconds: 109));
+      expect(find.text('11초'), findsOneWidget);
+      expect(find.byKey(const Key('idle-warning')), findsNothing);
+      expect(find.text('메뉴를 고르세요'), findsOneWidget);
+
+      // 1초 더 지나 10초가 되면 같은 자리에 노란 안내 띠가 뜬다.
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byKey(const Key('idle-warning')), findsOneWidget);
+      expect(find.text('곧 처음 화면으로 돌아갑니다'), findsOneWidget);
+      expect(find.text('10초 남았습니다'), findsOneWidget);
+      expect(find.text('메뉴를 고르세요'), findsNothing);
+
+      // 안내 문구도 실버 모드 글자 기준(24pt 이상)을 지킨다.
+      expect(
+        fontSizeOf(tester, find.text('곧 처음 화면으로 돌아갑니다')),
+        greaterThanOrEqualTo(24),
+      );
+      expect(
+        fontSizeOf(tester, find.text('10초 남았습니다')),
+        greaterThanOrEqualTo(24),
+      );
+    });
+
+    testWidgets('입력이 있으면 제한시간이 120초부터 다시 세어진다', (tester) async {
+      await pumpApp(tester);
+
+      await tester.pump(const Duration(seconds: 30));
+      expect(find.text('90초'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('menu-card-bulgogi')));
+      await tester.pump();
+      expect(find.text('120초'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 5));
+      expect(find.text('115초'), findsOneWidget);
+    });
+
+    testWidgets('0초가 되면 선택이 모두 지워지고 처음 화면으로 돌아온다', (tester) async {
+      // 실제 120초를 기다리지 않고 5초·2초로 줄여 확인한다.
+      await pumpApp(tester, idleSeconds: 5, warningSeconds: 2);
+
+      await tester.tap(find.byKey(const Key('menu-card-bulgogi')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('menu-card-bulgogi')));
+      await tester.pump();
+      expect(find.text('선택한 메뉴: 불고기 덮밥 2개\n18,000원'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.text('2초 남았습니다'), findsOneWidget);
+      expect(find.text('선택한 메뉴: 불고기 덮밥 2개\n18,000원'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('아직 고른 메뉴가 없습니다'), findsOneWidget);
+      expect(find.text('0개'), findsOneWidget);
+      expect(find.text('처음 화면으로 돌아왔습니다'), findsOneWidget);
+      expect(find.byKey(const Key('idle-warning')), findsNothing);
+      expect(find.text('어르신 쉬운 화면'), findsOneWidget);
+
+      // 돌아온 직후에는 복귀 안내만 보이고 남은 시간은 숨긴다.
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byKey(const Key('remaining-time')), findsNothing);
+
+      // 다시 누르면 안내가 원래대로 돌아오고 제한시간은 5초부터 다시 세어진다.
+      await tester.tap(find.byKey(const Key('menu-card-kimchi')));
+      await tester.pump();
+      expect(find.text('메뉴를 고르세요'), findsOneWidget);
+      expect(find.text('5초'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('4초'), findsOneWidget);
+    });
+
+    testWidgets('직원을 부른 뒤에는 제한시간이 멈춰 화면이 초기화되지 않는다', (tester) async {
+      await pumpApp(tester, idleSeconds: 3, warningSeconds: 2);
+
+      await tester.tap(find.byKey(const Key('menu-card-bibimbap')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('staff-call-button')));
+      await tester.pump();
+
+      // 제한시간(3초)보다 오래 기다려도 호출 안내와 선택이 그대로 남는다.
+      await tester.pump(const Duration(seconds: 10));
+      expect(find.text('직원을 불렀습니다'), findsOneWidget);
+      expect(find.text('직원 호출됨'), findsOneWidget);
+      expect(find.text('선택한 메뉴: 비빔밥 1개\n8,500원'), findsOneWidget);
+      expect(find.text('처음 화면으로 돌아왔습니다'), findsNothing);
+    });
+
+    testWidgets('일반 화면을 보는 중에 시간이 지나도 실버 모드 처음 화면으로 돌아온다', (tester) async {
+      await pumpApp(tester, idleSeconds: 3, warningSeconds: 2);
+
+      await tester.tap(find.byKey(const Key('mode-toggle')));
+      await tester.pump();
+      expect(find.text('메뉴 선택'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.text('어르신 쉬운 화면'), findsOneWidget);
+      expect(find.text('메뉴 선택'), findsNothing);
+      expect(find.text('처음 화면으로 돌아왔습니다'), findsOneWidget);
+    });
+  });
+
   group('테마와 데이터', () {
     test('실버 모드 글자·배경 대비는 7:1 이상이다', () {
       expect(
-        contrastRatio(KioskStyle.silver.titleColor, KioskStyle.silver.backgroundColor),
+        contrastRatio(
+          KioskStyle.silver.titleColor,
+          KioskStyle.silver.backgroundColor,
+        ),
         greaterThanOrEqualTo(7),
       );
       expect(
-        contrastRatio(KioskStyle.silver.bodyColor, KioskStyle.silver.backgroundColor),
+        contrastRatio(
+          KioskStyle.silver.bodyColor,
+          KioskStyle.silver.backgroundColor,
+        ),
         greaterThanOrEqualTo(7),
       );
       expect(
-        contrastRatio(KioskStyle.silver.priceColor, KioskStyle.silver.cardColor),
+        contrastRatio(
+          KioskStyle.silver.priceColor,
+          KioskStyle.silver.cardColor,
+        ),
         greaterThanOrEqualTo(7),
       );
     });

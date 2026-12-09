@@ -109,10 +109,8 @@ class KioskStyle {
   );
 
   /// 버튼 글자 스타일.
-  TextStyle get buttonStyle => TextStyle(
-    fontSize: buttonSize,
-    fontWeight: FontWeight.w800,
-  );
+  TextStyle get buttonStyle =>
+      TextStyle(fontSize: buttonSize, fontWeight: FontWeight.w800);
 
   /// 실버 모드: 검정 바탕 + 흰색/노란색 글자(고대비), 본문 24pt 이상.
   /// 값은 PRD 5.1 F-102(최소 24pt, 검정 바탕에 노란색/흰색)와 week7 4장 화면 표에서 가져왔다.

@@ -3,7 +3,8 @@
 - **제출자:** 2023136068 강명진
 - **저장소:** https://github.com/2023136068-ai/gwaje (`week10/`)
 - **주제:** 음식점 키오스크의 '어르신 쉬운 화면(실버 모드)' — 고령층이 큰 글씨·4개 메뉴로 주문을 끝내고, 어려우면 직원 도움으로 이어지게 하는 Flutter 앱
-- **이번 주 결과:** 실버 모드 첫 화면 1개 구현 + PRD + 확인 기록 + 위젯 테스트 14개 통과 + 화면 캡처 4장
+- **10주차 결과:** 실버 모드 첫 화면 1개 구현 + PRD + 확인 기록 + 위젯 테스트 14개 통과 + 화면 캡처 4장
+- **12주차 추가:** 무입력 120초 제한시간(남은 시간 표시·10초 전 안내·0초 처음 화면 복귀) 구현 → 테스트 21개 통과, 캡처 6장
 
 ## 1. 산출물
 
@@ -16,10 +17,10 @@
 | `lib/widgets/menu_card.dart` | 메뉴 카드 위젯(두 모드 공유) |
 | `lib/models/menu_item.dart` | 메뉴 모델·가격 표기·대표 메뉴 4개 상수 |
 | `lib/theme/kiosk_style.dart` | 실버/일반 모드의 색·글자 크기·여백 상수(색·크기를 한 파일에서만 정의) |
-| `test/widget_test.dart` | 위젯 테스트 13건 (AC1~AC4, 글자 크기 24pt 이상, 대비 7:1 이상, 가격 표기) |
-| `test/golden_test.dart` | 화면 캡처 4장을 만들고 비교하는 테스트 |
-| `evidence/ac1_initial.png` … `ac4_staff_call.png` | **위젯 테스트 렌더링 캡처** 4장 (에뮬레이터·실기기 캡처 아님) |
-| `evidence/*.txt` | `flutter pub get`·`analyze`·`test` 원문 로그와 종료 코드 |
+| `test/widget_test.dart` | 위젯 테스트 19건 (AC1~AC4 13건 + 12주차 AC5 제한시간 6건, 글자 크기 24pt 이상, 대비 7:1 이상, 가격 표기) |
+| `test/golden_test.dart` | 화면 캡처 6장을 만들고 비교하는 테스트 2건 |
+| `evidence/ac1_initial.png` … `ac5_reset.png` | **위젯 테스트 렌더링 캡처** 6장 (에뮬레이터·실기기 캡처 아님) |
+| `evidence/*.txt` | `flutter pub get`·`analyze`·`format`·`test`·`build` 원문 로그와 종료 코드 |
 | 플랫폼 골격 | `android/ ios/ web/ windows/ linux/ macos/` — `week5/` 구조를 복사하고 이름을 `silvermode_kiosk`/`silverModeKiosk`로 정리 |
 
 ## 2. 10주차 과제 명세 대응
@@ -61,13 +62,15 @@ flutter test                                          :: 전체 테스트(14개)
 | --- | --- |
 | `flutter pub get` | 성공 (종료 코드 0) |
 | `flutter analyze` | 오류 0 · 경고 0 · 정보 6(모두 `deprecated_member_use` 정보 메시지) → 종료 코드 1 · `--no-fatal-infos`는 0 |
-| `flutter test` | **14개 통과**(위젯 13 + 캡처 1), 실패 0 |
-| `flutter build web --release` | 성공 (종료 코드 0, 37.9초, `build/web` 생성) |
-| 화면 | AC1 첫 화면 · AC2 메뉴 선택 1→2→1 · AC3 일반 화면 전환 · AC4 직원 호출 안내 모두 통과 |
+| `dart format lib test` | 4개 파일 정리 후 `--set-exit-if-changed` 통과 |
+| `flutter test` | **21개 통과**(위젯 19 + 캡처 2), 실패 0 |
+| `flutter build web --release` | 성공 (종료 코드 0, 35.4초, `build/web` 생성) |
+| 화면 | AC1 첫 화면 · AC2 메뉴 선택 1→2→1 · AC3 일반 화면 전환 · AC4 직원 호출 안내 · **AC5 10초 전 안내와 자동 복귀** 모두 통과 |
 
 ## 5. 남은 일
 
-- 120초 제한시간과 10초 전 안내, TTS 음성 안내, 대면 창구·결제 안내 화면은 아직 없습니다(11주차).
+- 120초 제한시간은 확인했지만 **가짜 시간(위젯 테스트)** 으로만 확인했습니다. 실제로 2분을 기다린 실행은 하지 않았습니다.
+- TTS 음성 안내, 대면 창구·결제 안내 화면은 아직 없습니다(13주차 이후).
 - 직원 도움 요청은 화면 안내만 하며 실제 POS·직원 기기 알림은 보내지 않습니다.
 - 에뮬레이터·실기기·27인치 키오스크에서 실행해 보지 않았고, 시니어 사용자에게 보여 주지 않았습니다(0명).
 - 김치찌개·돈까스 가격은 PRD에 없어 '가격 미정'으로 표시합니다.
