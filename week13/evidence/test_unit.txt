@@ -1,0 +1,7 @@
+00:00 +0: loading /workspace/work/week13/week10/test/unit/order_total_test.dart
+00:00 +0: totalPrice — 메뉴 금액 계산 가격이 있는 메뉴 2개를 고르면 단가×수량이 금액이 된다
+00:00 +1: totalPrice — 메뉴 금액 계산 수량 1은 단가 그대로다(화면이 넘기는 가장 작은 수량)
+00:00 +2: totalPrice — 메뉴 금액 계산 가격이 정해지지 않은 메뉴는 금액을 만들지 않고 null을 돌려준다
+00:00 +3: totalPrice — 메뉴 금액 계산 수량 0은 화면 규칙 위반이라 assert로 막는다
+00:00 +4: All tests passed!
+exit=0
