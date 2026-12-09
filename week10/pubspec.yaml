@@ -1,0 +1,25 @@
+name: silvermode_kiosk
+description: "SilverMode Kiosk — 고령층을 위한 배리어프리 키오스크의 '어르신 쉬운 화면' 첫 구현 (10주차)"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  # 화면 증거 캡처(test/golden_test.dart)와 앱 글꼴에서 한글이 네모로 그려지지 않도록
+  # 쓰는 폰트 자산. MaterialIcons는 위젯 테스트가 loadFontFromList로 등록한다.
+  assets:
+    - assets/fonts/NotoSansKR.ttf
+    - assets/fonts/MaterialIcons-Regular.otf
