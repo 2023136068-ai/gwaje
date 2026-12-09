@@ -5,7 +5,10 @@ void main() {
   runApp(const SilverModeApp());
 }
 
-/// SilverMode Kiosk 앱. 첫 화면은 [KioskScreen](실버 모드 메인 화면) 하나다.
+/// 카페 키오스크 앱. 첫 화면은 [KioskScreen](일반 모드 카페 화면) 하나다.
+///
+/// 일반 모드에서 '어르신 쉬운 화면 (실버 모드)' 버튼을 누르면 같은 앱이 큰 글씨·고대비
+/// 실버 모드로 바뀐다.
 class SilverModeApp extends StatelessWidget {
   const SilverModeApp({
     super.key,
@@ -22,14 +25,15 @@ class SilverModeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'SilverMode Kiosk',
+      title: '스마트 키오스크',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
         fontFamily: 'NotoSansKR',
+        scaffoldBackgroundColor: const Color(0xFFF5F6F8),
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFFFD400),
-          brightness: Brightness.dark,
+          seedColor: const Color(0xFFFF5A1F),
+          brightness: Brightness.light,
         ),
       ),
       home: KioskScreen(
