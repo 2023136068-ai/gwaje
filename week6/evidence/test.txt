@@ -1,0 +1,22 @@
+00:00 +0: loading /workspace/work/week6/week6/test/notice_test.dart
+00:00 +0: /workspace/work/week6/week6/test/notice_test.dart: AC1, AC2, AC5: 로딩, 성공, 중복 방지
+NOTICE_RESULT: 6주차 실습 자료가 열렸습니다.
+00:00 +1: /workspace/work/week6/week6/test/golden_test.dart: AC1 · idle 첫 화면
+00:00 +1: /workspace/work/week6/week6/test/notice_test.dart: AC3, AC4: 실패와 재시도
+NOTICE_LOAD_FAILED: Exception: NOTICE_UNAVAILABLE
+NOTICE_RESULT: 6주차 실습 자료가 열렸습니다.
+00:00 +2: /workspace/work/week6/week6/test/golden_test.dart: AC1 · idle 첫 화면
+00:00 +3: /workspace/work/week6/week6/test/golden_test.dart: AC1 · idle 첫 화면
+00:01 +4: /workspace/work/week6/week6/test/golden_test.dart: AC1 · 요청 직후 loading(버튼 잠금, 요청 1회)
+NOTICE_RESULT: 6주차 실습 자료가 열렸습니다.
+00:01 +5: /workspace/work/week6/week6/test/golden_test.dart: AC2 · 1초 뒤 success(공지 본문, 버튼 활성화)
+NOTICE_RESULT: 6주차 실습 자료가 열렸습니다.
+00:01 +6: /workspace/work/week6/week6/test/golden_test.dart: AC3 · 실패 ON 요청 → failure(안내, 다시 시도)
+NOTICE_LOAD_FAILED: Exception: NOTICE_UNAVAILABLE
+00:01 +7: /workspace/work/week6/week6/test/golden_test.dart: AC4 · 실패 OFF로 재시도 → success(이전 오류 제거, 요청 2회)
+NOTICE_LOAD_FAILED: Exception: NOTICE_UNAVAILABLE
+NOTICE_RESULT: 6주차 실습 자료가 열렸습니다.
+00:01 +8: /workspace/work/week6/week6/test/golden_test.dart: AC5 · 로딩 중 연타해도 요청 횟수 1회 유지
+NOTICE_RESULT: 6주차 실습 자료가 열렸습니다.
+00:01 +9: /workspace/work/week6/week6/test/golden_test.dart: (tearDownAll)
+00:01 +9: All tests passed!
