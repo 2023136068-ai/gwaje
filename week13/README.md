@@ -89,7 +89,8 @@ flutter analyze
 | 커밋 | 내용 |
 | --- | --- |
 | [`c265a12`](https://github.com/2023136068-ai/gwaje/commit/c265a120cb7e799f4d72a5ad4e42ac5feaff703b) | `feat: extract week10 order total into a pure function with unit tests` — `order_total.dart`, 화면 사용처 1곳, 단위 테스트 4건, week10 문서 갱신 |
-| 13주차 문서·로그 | `week13/README.md`·`reading.md`·`application.md`·`evidence/*.txt`, 루트 `README.md` 표 갱신 — 커밋 SHA는 루트 README의 13주차 줄과 저장소 커밋 목록에서 확인 |
+| 13주차 문서·로그 | [`71eddcf`](https://github.com/2023136068-ai/gwaje/commit/71eddcf) — `week13/README.md`·`reading.md`·`application.md`·`evidence/*.txt` |
+| 루트 README | 13주차 줄 추가와 저장소 설명 갱신 — `week13` 표 링크가 이 커밋에 포함 |
 
 ## 8. 남은 일과 한계
 

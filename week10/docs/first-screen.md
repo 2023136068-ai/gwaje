@@ -120,7 +120,7 @@
 | `flutter analyze --no-fatal-infos` | 0 | 같은 내용을 정보로만 표시(실패 처리 안 함) | `evidence/analyze_no_fatal_infos.txt` |
 | `dart format lib test` | 0 | 4개 파일 형식 정리(새 Dart 포매터 스타일) | `evidence/format.txt` |
 | `flutter test --concurrency=1` | 0 | **21개 통과** (위젯 테스트 19 + 캡처 테스트 2), 실패 0 | `evidence/test.txt` |
-| `flutter test --concurrency=1` (13주차 재실행) | 0 | **25개 통과** (위젯 19 + **단위 4** + 캡처 2), 실패 0. 캡처 비교 2건도 통과해 금액 계산을 옮긴 뒤 화면 PNG가 바뀌지 않았음을 확인 | [`../week13/evidence/test_all.txt`](../week13/evidence/test_all.txt) |
+| `flutter test --concurrency=1` (13주차 재실행) | 0 | **25개 통과** (위젯 19 + **단위 4** + 캡처 2), 실패 0. 캡처 비교 2건도 통과해 금액 계산을 옮긴 뒤 화면 PNG가 바뀌지 않았음을 확인 | [`../../week13/evidence/test_all.txt`](../../week13/evidence/test_all.txt) |
 | `flutter test --update-goldens test/golden_test.dart` | 0 | 캡처 6장 생성·비교 통과 | `evidence/golden_update.txt` |
 | `flutter build web --release` | 0 | 웹 릴리스 빌드 성공(35.4초) — 앱이 실제 실행 대상으로 컴파일됨 | `evidence/build_web.txt` |
 
