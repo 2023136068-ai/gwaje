@@ -3,7 +3,7 @@
 
 - A4 가로(297x210mm) 3쪽
 - 한글 폰트: 저장소의 assets/fonts/NotoSansKR.ttf 를 reportlab에 등록
-- 2쪽에 week10 화면 캡처 2장(ac1_initial.png, ac3_normal_mode.png)을 실제로 삽입
+- 2쪽에 week10 화면 캡처 2장(ac1_initial.png 일반 모드, ac5_silver.png 실버 모드)을 실제로 삽입
 
 실행 (reportlab 설치 환경에서):
     python3 week11/presentation/make_deck.py
@@ -161,11 +161,11 @@ def page1(c):
     items = [
         (
             "01  주제",
-            "음식점 키오스크에\n어르신 쉬운 화면을 둔다",
+            "카페 키오스크에\n어르신 쉬운 화면을 둔다",
             [
-                "큰 글씨 24pt 이상 · 대표 메뉴 4개",
+                "큰 글씨 24pt 이상 · 카페 메뉴 6개",
                 "무입력 120초 · 남은 10초에 복귀 안내",
-                "같은 화면을 일반 ↔ 실버, 테마만 바꿔",
+                "같은 메뉴·같은 3단계, 테마만 바꿔",
             ],
         ),
         (
@@ -206,7 +206,7 @@ def page1(c):
     gb_y = 146
     card(c, 40, gb_y, W - 80, gb_h, fill="#241E00", stroke=YELLOW, r=10, lw=2)
     txt(c, 58, gb_y + gb_h - 24, "15주차 목표 성과 — 발표 때 실제로 시연할 행동", 10.5, YELLOW, bold=True)
-    txt(c, 58, gb_y + gb_h - 52, "시니어 사용자가 4개 메뉴 중 하나를 골라 주문 요약까지 90초 안에 끝낸다", 17, WHITE, bold=True)
+    txt(c, 58, gb_y + gb_h - 52, "시니어 사용자가 카페 메뉴 6개 중 하나를 골라 결제 완료까지 90초 안에 끝낸다", 16.5, WHITE, bold=True)
     txt(
         c,
         58,
@@ -222,7 +222,7 @@ def page1(c):
     half = (W - 80) / 2.0
     txt(c, 56, fs_y + fs_h - 18, "확인된 사실 (직접 실행)", 9.5, MINT, bold=True)
     txt(c, 40 + half + 16, fs_y + fs_h - 18, "아직 가정 (검증 전)", 9.5, YELLOW, bold=True)
-    txt(c, 56, fs_y + 16, "테스트 25개 통과(위젯 19 + 단위 4 + 캡처 2) · 캡처 6장 · analyze 오류 0 (2026-12-09, Flutter 3.50.2)", 8.6, "#CFCFCF")
+    txt(c, 56, fs_y + 16, "테스트 31개 통과(위젯 22 + 단위 6 + 캡처 3) · 캡처 6장 · analyze 오류 0 (2026-12-09, Flutter 3.50.2)", 8.6, "#CFCFCF")
     txt(c, 40 + half + 16, fs_y + 16, "시니어가 90초 안에 주문을 끝낸다 · 사용자 관찰 0명", 9.2, "#CFCFCF")
 
     footer(c, 1)
@@ -240,7 +240,7 @@ def page2(c):
 
     section_label(c, lx, H - 106, "사용 장면")
     scene = [
-        ("1", "점심시간, 뒤에 세 사람이 줄을 선 키오스크 앞"),
+        ("1", "점심시간, 뒤에 세 사람이 줄을 선 카페 키오스크 앞"),
         ("2", "화면 글씨가 작고 '포장/매장 → 옵션 → 적립' 단계가 이어진다"),
         ("3", "잠깐 멈칫하는 사이 화면이 처음으로 돌아간다"),
     ]
@@ -271,10 +271,10 @@ def page2(c):
             arrow(c, cx + 11, y + ch / 2.0, 10)
             cx += 28
 
-    section_label(c, lx, y - 38, "해결 — 같은 화면, 크기와 대비만 바꾼다")
+    section_label(c, lx, y - 38, "해결 — 같은 메뉴·같은 3단계, 크기와 대비만 바꾼다")
     y2 = y - 66
     sol = [
-        "큰 글씨(24pt 이상)와 메뉴 4개로 고를 것을 줄인다",
+        "큰 글씨(24pt 이상)와 1열 큰 목록으로 고를 것을 줄인다",
         "남은 10초에 '곧 처음 화면으로 돌아갑니다'를 알린다",
         "끝내지 못하면 직원 도움 요청 한 번으로 사람에게 넘긴다",
     ]
@@ -286,7 +286,7 @@ def page2(c):
     cy, ch2 = 108, 92
     card(c, lx, cy, lw, ch2, fill="#141414", stroke="#2E2E2E")
     txt(c, lx + 16, cy + ch2 - 20, "해결 전후 — 숫자로", 9.5, YELLOW, bold=True)
-    stats = [("글씨", "14pt → 26pt"), ("대비", "4.55:1 → 21:1"), ("선택지", "여러 단계 → 한 화면 4개")]
+    stats = [("글씨", "13~14pt → 24pt"), ("대비", "3.12:1 → 21:1"), ("선택지", "3열 → 1열 목록")]
     for i, (k, v) in enumerate(stats):
         sx = lx + 16 + i * 128
         txt(c, sx, cy + 40, k, 9.5, GREY)
@@ -299,8 +299,8 @@ def page2(c):
     ix2 = ix1 + iw + 14
     iy = H - 100 - ih
     for ix, name, label, color in [
-        (ix1, "ac3_normal_mode.png", "일반 화면", "#8C8C8C"),
-        (ix2, "ac1_initial.png", "실버 모드", YELLOW),
+        (ix1, "ac1_initial.png", "일반 화면", "#8C8C8C"),
+        (ix2, "ac5_silver.png", "실버 모드", YELLOW),
     ]:
         c.drawImage(ImageReader(os.path.join(EVID, name)), ix, iy, iw, ih)
         c.setStrokeColor(HexColor(CARD_LINE))
@@ -310,13 +310,13 @@ def page2(c):
 
     c.setFont(F, 9)
     c.setFillColor(HexColor(GREY))
-    c.drawCentredString(ix1 + iw / 2.0, iy - 38, "메뉴명 14pt · 대비 4.55:1")
-    c.drawCentredString(ix2 + iw / 2.0, iy - 38, "메뉴명 26pt · 대비 21:1")
+    c.drawCentredString(ix1 + iw / 2.0, iy - 38, "메뉴명 14pt · 주황 가격 3.12:1")
+    c.drawCentredString(ix2 + iw / 2.0, iy - 38, "메뉴명 24pt · 흰 글자 21:1")
 
     c.setFont(F, 8.5)
     c.setFillColor(HexColor(DIM))
     c.drawString(ix1, iy - 88, "10주차 위젯 테스트 렌더링 캡처 (실기기·키오스크 화면 아님)")
-    c.drawString(ix1, iy - 101, "두 화면은 같은 위젯 구조를 쓰고 테마 값만 다르다")
+    c.drawString(ix1, iy - 101, "두 화면은 같은 메뉴 6개와 같은 3단계를 쓰고 테마 값만 다르다")
     footer(c, 2)
 
 
@@ -334,9 +334,9 @@ def page3(c):
     bh = 104
     by = H - 112 - bh
     steps = [
-        ("①  들어간다", "'어르신 쉬운 화면' 버튼 한 번", "큰 글씨·고대비 화면으로 바뀐다"),
-        ("②  고른다", "큰 메뉴 카드 하나를 누른다", "아래 요약에 메뉴·수량·금액이 나타난다"),
-        ("③  끝낸다", "요약을 확인하고 결제로 간다", "어려우면 '직원 도움 요청' 한 번"),
+        ("①  들어간다", "오른쪽 위 '어르신 쉬운 화면' 버튼 한 번", "같은 메뉴가 큰 글씨·고대비 1열 목록으로 바뀐다"),
+        ("②  고른다", "큰 메뉴 카드의 '담기'를 누른다", "아래 '장바구니 N개 · N원'이 바로 바뀐다"),
+        ("③  끝낸다", "'수량 확인'에서 수량을 고치고 '결제하기'", "'주문이 완료되었습니다'까지, 어려우면 직원 호출"),
     ]
     for i, (head, act, res) in enumerate(steps):
         x = 40 + i * (bw + gap)
@@ -351,7 +351,7 @@ def page3(c):
     ty = by - 40
     card(c, 40, ty, W - 80, 34, fill="#241E00", stroke="#8A7400", r=8, lw=1)
     txt(c, 56, ty + 12, "시간이 없을 때", 10.5, WHITE, bold=True)
-    txt(c, 156, ty + 12, "남은 10초 '곧 처음 화면으로 돌아갑니다' 안내  →  0초에 처음 화면 복귀   (12주차 구현·테스트 완료)", 10.5, YELLOW)
+    txt(c, 156, ty + 12, "남은 10초 '곧 처음 화면으로 돌아갑니다' 안내  →  0초에 처음 화면 복귀   (12주차 구현·테스트 완료, 두 모드 공통)", 10, YELLOW)
 
     # status cards
     sy = 126
@@ -361,19 +361,19 @@ def page3(c):
     card(c, 40, sy, cw, sh, fill="#0F1B14", stroke="#2E5B41")
     txt(c, 56, sy + sh - 22, "구현 · 확인함", 11, MINT, bold=True)
     done = [
-        "실버 모드 첫 화면 (24pt 이상 · 4개 메뉴 · 고대비)",
-        "메뉴 선택 → 수량·금액 요약, 빼기·더하기",
-        "모드 전환, 가격 미정 표시, 직원 호출 표시",
+        "카페 화면: 메뉴 6개 · 3단계 탭 · 카테고리 칩 · 장바구니",
+        "담기 → 수량 누적, 카테고리 필터(2·3·1개)",
+        "2 수량 확인(빼기·더하기·합계) · 3 결제 완료 화면",
+        "실버 모드 1열 큰 글씨(24pt 이상) · 직원 도움 요청",
         "무입력 120초 · 남은 10초 안내 · 0초 자동 복귀",
-        "근거: evidence/ac1~ac5.png · test.txt (위젯 테스트 렌더링)",
-        "에뮬레이터·실기기·27인치 화면에서는 미확인",
+        "근거: evidence/ac1~ac6.png · test.txt (위젯 렌더링), 기기 미확인",
     ]
     yy = sy + sh - 44
     for i, t in enumerate(done):
-        marker, mcol, tcol = ("✓", MINT, "#D6D6D6") if i < 4 else ("·", GREY, GREY)
+        marker, mcol, tcol = ("✓", MINT, "#D6D6D6") if i < 5 else ("·", GREY, GREY)
         txt(c, 56, yy + 1, marker, 10, mcol, bold=True)
         yy = par(c, t, 70, yy, cw - 40, size=10, leading=13, color=tcol) - 7
-    txt(c, 56, sy + 12, "flutter test 25개 통과(위젯 19 + 단위 4 + 캡처 2) · analyze 오류 0 (2026-12-09, Flutter 3.50.2)", 9, GREY)
+    txt(c, 56, sy + 12, "flutter test 31개 통과(위젯 22 + 단위 6 + 캡처 3) · analyze 오류 0 (2026-12-09, Flutter 3.50.2)", 9, GREY)
 
     # right: not implemented
     card(c, 40 + cw + 14, sy, cw, sh, fill="#1C1212", stroke="#6B2A2A")
@@ -381,10 +381,10 @@ def page3(c):
     todo = [
         "TTS 단계별 음성 안내 (패키지 동작 확인 전)",
         "대면 창구 안내 화면",
-        "결제 카드 투입구 안내 화면",
+        "결제 카드 투입구 안내 화면 (결제는 화면 시뮬레이션)",
         "실제 직원 알림(POS·기기) — 이번 학기 범위 밖",
         "시니어 사용자 관찰 1명 이상 (현재 0명)",
-        "김치찌개·돈까스 가격 확정 (PRD에 없음)",
+        "27인치 세로 화면에서의 배치·실버 1열 스크롤 미확인",
     ]
     yy = sy + sh - 44
     for t in todo:
@@ -395,7 +395,7 @@ def page3(c):
     gy, gh = 70, 34
     card(c, 40, gy, W - 80, gh, fill="#241E00", stroke=YELLOW, r=8, lw=1.5)
     txt(c, 56, gy + 20, "15주차 목표(시연)", 10.5, YELLOW, bold=True)
-    txt(c, 168, gy + 20, "90초 안에 4개 메뉴 중 하나를 골라 주문 요약까지", 10.5, WHITE, bold=True)
+    txt(c, 168, gy + 20, "90초 안에 카페 메뉴 6개 중 하나를 골라 결제 완료까지", 10.5, WHITE, bold=True)
     txt(c, 56, gy + 7, "13주차 TTS·대면 창구  →  14주차 결제 안내·시니어 1명 관찰  →  15주차 90초 주문 시연", 9.8, GREY)
     footer(c, 3)
 
