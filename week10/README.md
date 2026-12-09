@@ -11,7 +11,7 @@
 | 파일 | 내용 |
 | --- | --- |
 | [`docs/PRD.md`](docs/PRD.md) | 사용자·문제·핵심 가치·Must 기능 6개·첫 화면 요구(R1~R6)·완료 기준(AC1~AC4)·근거 구분(사실/가정/미정)·확인 범위 |
-| [`docs/first-screen.md`](docs/first-screen.md) | 화면 구상(정보·조작·반응), PRD 요구 → 위젯 매핑, 구현 범위/미구현, AC별 기대·실제 결과, analyze/test 결과, 검증의 한계, 11주차 작업 |
+| [`docs/first-screen.md`](docs/first-screen.md) | 화면 구상(정보·조작·반응), PRD 요구 → 위젯 매핑, 구현 범위/미구현, AC별 기대·실제 결과, analyze/test 결과, 검증의 한계, 12주차 갱신·다음 작업 |
 | `lib/main.dart` | 앱 진입점(`SilverModeApp`) — 한글 폰트, 첫 화면 `KioskScreen` |
 | `lib/screens/kiosk_screen.dart` | 실버 모드 첫 화면 전체(모드 전환·메뉴 4칸·선택 요약·수량·직원 도움 요청) |
 | `lib/widgets/menu_card.dart` | 메뉴 카드 위젯(두 모드 공유) |
@@ -32,7 +32,7 @@
 | 첫 화면 구상: 정보·조작·반응과 PRD 요구 연결 | `docs/first-screen.md` 1장·3장 |
 | 구현: 자기 앱의 실행 가능한 첫 화면과 핵심 행동 | `lib/` (카드 탭 → 선택 요약·수량) |
 | 확인 기록: 완료 기준별 기대·실제, 분석·검사·직접 실행 구분 | `docs/first-screen.md` 5장 |
-| 개인 저장소·커밋 링크, 미완료·미실행과 11주차 다음 작업 | `docs/first-screen.md` 4·6·7·8장, 이 문서 5장 |
+| 개인 저장소·커밋 링크, 미완료·미실행과 다음 작업 | `docs/first-screen.md` 4·6·7·8장, 이 문서 5장 |
 | 가상 PRD·기본 카운터 앱 대신 개인 앱 구현 | 본인 주제(SilverMode Kiosk) 화면을 직접 구현 |
 
 ## 3. 실행 방법
