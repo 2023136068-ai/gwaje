@@ -115,8 +115,8 @@
 ### 5.3 실행 환경·커밋
 
 - 확인 일시: 2026-12-09 (KST) · Flutter 3.50.2 (stable, Dart 3.14.2) · 캡처 크기: 물리 1080×2001, DPR 3.0 (논리 360×667)
-- 코드 커밋: `5b46e32` feat: add week10 silver mode first screen
-- 테스트·증거 커밋: `92ada01` test: add week10 widget tests and screen evidence
+- 코드 커밋: `766f8eb` feat: add week10 silver mode first screen
+- 테스트·증거 커밋: `ba05257` test: add week10 widget tests and screen evidence
 - 저장소: https://github.com/2023136068-ai/gwaje/tree/main/week10
 
 ### 5.4 오류와 수정 기록
