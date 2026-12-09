@@ -119,12 +119,12 @@
 | `flutter analyze` | **1** | **오류 0 · 경고 0 · 정보 6**. 6건 모두 `deprecated_member_use`로, 이 SDK가 `package:flutter/material.dart` 대신 `package:material_ui/material_ui.dart`를 쓰라고 알리는 정보 메시지다. 새 외부 패키지를 추가하지 않기로 한 이번 범위라 그대로 두었다 | `evidence/analyze.txt` |
 | `flutter analyze --no-fatal-infos` | 0 | 같은 내용을 정보로만 표시(실패 처리 안 함) | `evidence/analyze_no_fatal_infos.txt` |
 | `dart format lib test` | 0 | 4개 파일 형식 정리(새 Dart 포매터 스타일) | `evidence/format.txt` |
-| `flutter test --concurrency=1` | 0 | **21개 통과** (위젯 테스트 19 + 캡처 테스트 2), 실패 0 | `evidence/test.txt` |
+| `flutter test --concurrency=1` | 0 | **21개 통과** (위젯 테스트 19 + 캡처 테스트 2), 실패 0 — 13주차 단위 테스트 4건을 더하기 전 값 | `evidence/test.txt` |
 | `flutter test --concurrency=1` (13주차 재실행) | 0 | **25개 통과** (위젯 19 + **단위 4** + 캡처 2), 실패 0. 캡처 비교 2건도 통과해 금액 계산을 옮긴 뒤 화면 PNG가 바뀌지 않았음을 확인 | [`../../week13/evidence/test_all.txt`](../../week13/evidence/test_all.txt) |
 | `flutter test --update-goldens test/golden_test.dart` | 0 | 캡처 6장 생성·비교 통과 | `evidence/golden_update.txt` |
 | `flutter build web --release` | 0 | 웹 릴리스 빌드 성공(35.4초) — 앱이 실제 실행 대상으로 컴파일됨 | `evidence/build_web.txt` |
 
-- **환경 제약(그대로 기록):** 기본(병렬) `flutter test`는 이 작업 환경의 `/tmp`(128MB)가 부족해 `No space left on device`로 실패했다. `--concurrency=1`로 실행해 21개 통과를 확인했고, 일반 PC에서는 기본 설정으로도 같은 테스트가 돈다.
+- **환경 제약(그대로 기록):** 기본(병렬) `flutter test`는 이 작업 환경의 `/tmp`(128MB)가 부족해 `No space left on device`로 실패했다. `--concurrency=1`로 실행해 21개 통과를 확인했고(현재는 25개), 일반 PC에서는 기본 설정으로도 같은 테스트가 돈다.
 - **분석·검사·실행의 구분:** `flutter analyze`는 정적 분석, `flutter test`는 위젯을 실제로 그려 확인하는 자동 검사, PNG는 그 테스트가 렌더링한 결과다. **에뮬레이터·실기기 실행은 하지 않았다.**
 
 ### 5.3 실행 환경·커밋

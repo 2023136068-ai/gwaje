@@ -43,7 +43,7 @@
 
 | 항목 | 값 | 근거 |
 | --- | --- | --- |
-| 테스트 | **21개 통과**(위젯 19 + 캡처 2), 실패 0 | `week10/evidence/test.txt` |
+| 테스트 | **21개 통과**(위젯 19 + 캡처 2), 실패 0 — 13주차에 단위 테스트 4건을 더해 현재 **25개**(`week13/evidence/test_all.txt`) | `week10/evidence/test.txt` |
 | 정적 분석 | **오류 0 · 경고 0 · 정보 6**(모두 `deprecated_member_use`) → 종료 코드 1, `--no-fatal-infos` 0 | `week10/evidence/analyze.txt` |
 | 형식 | `dart format lib test` 4개 파일 정리 → `--set-exit-if-changed` 통과 | `week10/evidence/format.txt` |
 | 빌드 | `flutter build web --release` 성공(35.4초) | `week10/evidence/build_web.txt` |

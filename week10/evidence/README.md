@@ -28,5 +28,5 @@
 | `build_web.txt` | `flutter build web --release` | 0 | 웹 릴리스 빌드 성공(37.9초) — 앱이 실제 실행 대상으로 컴파일됨 |
 
 `flutter test`를 기본(병렬) 설정으로 실행하면 이 작업 환경의 `/tmp`(128MB)가 부족해 테스트 컴파일러가
-`No space left on device`로 실패합니다. 그래서 `--concurrency=1`로 한 파일씩 실행해 21개 통과를 확인했습니다.
+`No space left on device`로 실패합니다. 그래서 `--concurrency=1`로 한 파일씩 실행해 21개 통과를 확인했습니다(13주차 재실행에서는 25개 — `../../week13/evidence/test_all.txt`).
 일반 PC에서는 기본 설정으로도 같은 테스트가 실행됩니다.

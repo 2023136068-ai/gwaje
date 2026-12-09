@@ -39,7 +39,7 @@
 | 한글 폰트 | PDF에 **NotoSansKR 포함(embed)**. 3쪽 모두 글자가 깨지지 않음 | `pymupdf`로 글꼴 목록(`NotoSansKR` subset)과 추출 텍스트 확인 |
 | 2쪽 그림 삽입 | **PNG 2장 실제 포함** | 2쪽 이미지 객체 수 2 확인 + 페이지를 이미지로 렌더해 눈으로 확인 |
 | 앱 검사(11주차 기준) | `flutter test` **14개 통과**, `analyze` 오류 0 · 정보 6 | `week10/evidence/test.txt`, `analyze.txt` |
-| 앱 검사(현재, 12주차 추가 후) | `flutter test` **21개 통과**, `analyze` 오류 0 · 정보 6 | `week10/evidence/test.txt`(12주차 갱신) |
+| 앱 검사(현재, 13주차 단위 테스트 4건 추가 후) | `flutter test` **25개 통과**(위젯 19 + 단위 4 + 캡처 2), `analyze` 오류 0 · 정보 6 | `week13/evidence/test_all.txt`, `week10/evidence/analyze.txt` |
 
 - **발표자료는 이 환경(reportlab 5.1.0)에서 생성**했고, 브라우저 인쇄는 쓰지 않았다.
 - 발표자료에 넣은 화면 캡처는 **위젯 테스트 렌더링**이며 실기기·키오스크 화면이 아니다. 2쪽 캡션에도 그렇게 적었다.

@@ -50,7 +50,7 @@
 | `dart format lib test` | 0 | 4개 파일 형식 정리, 이후 `--set-exit-if-changed` 통과 | `evidence/format.txt` |
 | `flutter analyze` | **1** | **오류 0 · 경고 0 · 정보 6**(모두 `deprecated_member_use` 정보) | `evidence/analyze.txt` |
 | `flutter analyze --no-fatal-infos` | 0 | 같은 내용, 정보를 실패로 세지 않음 | `evidence/analyze_no_fatal_infos.txt` |
-| `flutter test --concurrency=1` | 0 | **21개 통과**(위젯 19 + 캡처 2), 실패 0 | `evidence/test.txt` |
+| `flutter test --concurrency=1` | 0 | **21개 통과**(위젯 19 + 캡처 2), 실패 0 — 13주차에 단위 4건을 더해 현재 25개(`../week13/evidence/test_all.txt`) | `evidence/test.txt` |
 | `flutter test --update-goldens test/golden_test.dart` | 0 | 캡처 6장 생성·비교 통과 | `evidence/golden_update.txt` |
 | `flutter build web --release` | 0 | 웹 릴리스 빌드 성공(35.4초) | `evidence/build_web.txt` |
 

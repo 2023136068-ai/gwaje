@@ -9,7 +9,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | 저장소 읽기·쓰기 절차(클론 → 수정 → 커밋 → push) | `skills/github/SKILL.md` (도우미 도구의 GitHub 스킬) + `git`/`gh` CLI | `git clone --depth 1 https://github.com/2023136068-ai/gwaje.git`, `git config user.name 2023136068-ai`, 커밋 3개, `git pull --rebase origin main` 후 push | 커밋 `8217e8f` 등이 원격 `main`에 올라감(원격 tree로 확인) |
 | 2 | 요구사항 → 코드 대조 | `week10/docs/PRD.md` 5~6장(R1~R7, AC1~AC5), `week10/docs/first-screen.md` | AC5(제한시간)를 구현하기 전에 PRD에 **R7·AC5가 없다**는 것을 먼저 확인 → 문서에 행을 추가한 뒤 코드 작성 | 문서와 코드가 같은 ID를 쓰게 됨(아래 3장) |
-| 3 | 테스트 먼저 정하고 구현 | `week10/test/widget_test.dart` (그룹 `AC5`) | 기대 결과 6가지를 테스트로 먼저 적고, 시간은 `KioskScreen(idleSeconds: 5)`처럼 **주입**해 확인 | `flutter test` 21개 통과 |
+| 3 | 테스트 먼저 정하고 구현 | `week10/test/widget_test.dart` (그룹 `AC5`) | 기대 결과 6가지를 테스트로 먼저 적고, 시간은 `KioskScreen(idleSeconds: 5)`처럼 **주입**해 확인 | `flutter test` 21개 통과(13주차 단위 4건 추가 후 현재 25개) |
 | 4 | 화면 증거 만들기 | `week10/test/golden_test.dart`, `week10/evidence/` | 가짜 시간 110초·10초를 진행시켜 `ac5_warning.png`, `ac5_reset.png` 생성 | 캡처 6장, `evidence/README.md`에 "위젯 테스트 렌더링" 명시 |
 | 5 | 형식·정적 검사 순서 | `dart format` → `flutter analyze` → `flutter test` → `flutter build web` | 매 단계 종료 코드와 출력을 `evidence/*.txt`에 저장 | `format` 0 / `analyze` 1(정보 6) / `test` 0 / `build` 0 — `analyze` 값의 의미를 문서에 구분해 기록 |
 | 6 | 발표자료 생성 | `week11/presentation/make_deck.py` (reportlab 5.1.0) + `week10/assets/fonts/NotoSansKR.ttf` | A4 가로 3쪽 PDF를 코드로 생성, 렌더링해 글자 깨짐·그림 삽입 확인 | `deck.pdf` 3쪽, 폰트 포함, 2쪽에 PNG 2장 포함 |
@@ -25,7 +25,7 @@ Antigravity의 `GEMINI.md`/`AGENTS.md` 같은 정책 파일은 이 환경에 없
 | 변경 범위 | `week10/` 폴더만 수정(다른 주차 폴더 금지) | `week2~9`, `week11`·`week12` 문서 폴더는 코드 변경 없음 | `git status` / `git diff --stat`로 확인 |
 | 개발 규칙 1 (색·크기는 한 파일) | `week10/lib/theme/kiosk_style.dart` | 화면 코드에 색·글자 크기를 직접 쓰지 않음 | 새 코드에서 `Color(`·`fontSize:` 직접 지정이 테마 파일 밖에 없는지 확인 |
 | 개발 규칙 2 (24pt·48dp) | 테스트 `AC1 … 24pt 이상` | 실버 모드 글자 24pt 이상 | 테스트 통과 |
-| 검사·기록 | `week10/evidence/*.txt`, `week12/status.md` | 명령·종료 코드·결과를 남기고, 미실행은 미실행으로 | 문서와 로그의 숫자(21개·정보 6건)가 일치하는지 대조 |
+| 검사·기록 | `week10/evidence/*.txt`, `week12/status.md` | 명령·종료 코드·결과를 남기고, 미실행은 미실행으로 | 문서와 로그의 숫자(테스트 개수·정보 6건)가 일치하는지 대조 |
 | 데이터 규칙 | `week10/lib/models/menu_item.dart` | 가격이 없으면 `null`, 화면에는 `가격 미정`(숫자를 만들지 않음) | 테스트 `가격 표기와 대표 메뉴 4개` |
 
 ## 3. 적용 결과 — 절차가 실제로 잡아낸 것

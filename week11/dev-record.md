@@ -4,7 +4,7 @@
 - 대상: `week10/` (Flutter · 패키지 `silvermode_kiosk`) — 실버 모드 첫 화면
 - 기록 시점: 2026-12-09 (11주차 과제) · 실행 환경: Flutter 3.50.2 / Dart 3.14.2
 - 함께 보는 문서: [`docs/PRD.md`](../week10/docs/PRD.md), [`docs/first-screen.md`](../week10/docs/first-screen.md), [`week10/README.md`](../week10/README.md)
-- 참고: 12주차에 이 화면에 **무입력 120초 제한시간**을 추가했다(테스트 21건). 그 내용은 [`../week12/status.md`](../week12/status.md)에 있고, 이 문서는 11주차(10주차 코드) 상태를 적는다.
+- 참고: 12주차에 이 화면에 **무입력 120초 제한시간**을 추가했다(테스트 21건). 그 내용은 [`../week12/status.md`](../week12/status.md)에 있고, 이 문서는 11주차(10주차 코드) 상태를 적는다. 이후 13주차에 금액 계산 단위 테스트 4건이 붙어 전체 테스트는 **25개**가 됐다(`../week13/evidence/test_all.txt`).
 
 ---
 

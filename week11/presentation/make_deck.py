@@ -222,7 +222,7 @@ def page1(c):
     half = (W - 80) / 2.0
     txt(c, 56, fs_y + fs_h - 18, "확인된 사실 (직접 실행)", 9.5, MINT, bold=True)
     txt(c, 40 + half + 16, fs_y + fs_h - 18, "아직 가정 (검증 전)", 9.5, YELLOW, bold=True)
-    txt(c, 56, fs_y + 16, "위젯 테스트 21개 통과 · 캡처 6장 · analyze 오류 0 (2026-12-09, Flutter 3.50.2)", 9.2, "#CFCFCF")
+    txt(c, 56, fs_y + 16, "테스트 25개 통과(위젯 19 + 단위 4 + 캡처 2) · 캡처 6장 · analyze 오류 0 (2026-12-09, Flutter 3.50.2)", 8.6, "#CFCFCF")
     txt(c, 40 + half + 16, fs_y + 16, "시니어가 90초 안에 주문을 끝낸다 · 사용자 관찰 0명", 9.2, "#CFCFCF")
 
     footer(c, 1)
@@ -373,7 +373,7 @@ def page3(c):
         marker, mcol, tcol = ("✓", MINT, "#D6D6D6") if i < 4 else ("·", GREY, GREY)
         txt(c, 56, yy + 1, marker, 10, mcol, bold=True)
         yy = par(c, t, 70, yy, cw - 40, size=10, leading=13, color=tcol) - 7
-    txt(c, 56, sy + 12, "flutter test 21개 통과 · analyze 오류 0 (2026-12-09, Flutter 3.50.2)", 9, GREY)
+    txt(c, 56, sy + 12, "flutter test 25개 통과(위젯 19 + 단위 4 + 캡처 2) · analyze 오류 0 (2026-12-09, Flutter 3.50.2)", 9, GREY)
 
     # right: not implemented
     card(c, 40 + cw + 14, sy, cw, sh, fill="#1C1212", stroke="#6B2A2A")
