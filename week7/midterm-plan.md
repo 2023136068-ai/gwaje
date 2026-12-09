@@ -25,7 +25,7 @@ info는 다섯 주차 모두 이 SDK가 `package:flutter/material.dart`를 depre
 | 4 | 위젯·레이아웃·패턴 | 화면에 맞는 위젯을 어떤 기준으로 고르는가? | **예제 적용 가능** — `week4/lib/main.dart`의 `ProfileDashboardScreen`(ListView·Row·Column·AppBar), `evidence/AC1~AC3.png`, README 2·3장의 위젯 선택표·공식 문서 근거표. analyze는 error 0 / warning 0 / info 2, 종료 코드 1로 기록됨 | 남은 빈칸 없음 — README 5장에 analyze 결과 표와 원문(`evidence/analyze.txt`·`analyze-exit.txt`)이 채워져 있음 | 12/12(토) 실버 모드 2×2 격자에 `GridView`와 `Column`+`Row` 중 무엇을 쓸지 4주차 근거표 방식으로 한 줄 결정문 작성 |
 | 5 | 상태·이벤트·요청 설계 | 사용자 행동 뒤 무엇이 바뀌고 다시 그려지는가? | **예제 적용 가능** — `week5/lib/main.dart`의 `_done`·`_remaining` getter·`_toggleDone`이 `STATE_CONTEXT_MAP.md`와 일치하고, 화면 증거 3장(`evidence/ac1-initial.png`, `ac2-done.png`, `ac2-undone.png`)·analyze 결과(종료 코드 1 — 오류 0·경고 0·정보 2, 모두 SDK 3.50.2의 `material.dart` deprecation 안내)·골든 테스트(종료 코드 0, "All tests passed!")가 README 5장에 기록돼 있음. 캡처는 위젯 테스트 렌더링 캡처다(에뮬레이터 아님) | A/B 응답은 2026-12-09 `PROMPT_COMPARISON.md`에 기록 완료(두 응답 모두 analyze/test 미실행이라 실행 검증은 아님). 남은 빈칸은 실기기 화면 하나 → 같은 순서(초기 → 완료 → 취소)로 폰에서 캡처해 같은 파일명으로 교체 | 12/12(토)~12/13(일) `PROMPT_COMPARISON.md`의 A/B 기록을 다시 읽고 두 응답의 차이를 말로 설명하기, 2 → 1 → 2 캡처를 실기기로 다시 찍을지 정하기 |
 | 6 | 비동기·도구 계약·프롬프트 | Future와 Stream, 로딩과 실패를 어떻게 구분하는가? | **예제 적용 가능** — `week6/`에 공지 앱 코드(`lib/main.dart`)·문서(`README.md`, `ac_check.md`, `tool_contract.md`, `learning.md`, `prompt_comparison.md`)·테스트 2개·캡처 6장(`evidence/ac1_initial.png`~`ac5_retry.png`, `ac5_single.png`)이 있음. `flutter test` 종료 코드 0 — 9개 전부 통과(제공 3 + golden 6), `flutter analyze` 종료 코드 1 — 오류 0·경고 0·정보 3(같은 SDK deprecation), `--no-fatal-infos`는 종료 코드 0 | 남은 빈칸은 실기기·에뮬레이터 화면(요청 A/B 응답은 2026-12-09 기록 완료) → `cd week6 && flutter run`으로 상태별 화면을 찍어 `evidence/`에 추가 | 12/13(일) `ac_check.md`의 AC1~AC5를 "상태 → 화면 → 테스트"로 말로 설명하고, 실기기 캡처부터 채우기 |
-| 7 | 앱 기획·컨텍스트 엔지니어링 | 다음 작업에 어떤 자료를 왜 전달하는가? | **설명 가능** — `week7/proposal.md`(MVP·제약·AC), `context-pack.md`(다섯 항목·자료표), `review-handoff.md`(채택·거절 이유), 이 문서 | TTS 패키지·가격·상단 높이 미정 | 12/14(월) `context-pack.md`의 자료표를 보지 않고 "10주차에 무엇을 왜 넘기는지" 1분 말하기 |
+| 7 | 앱 기획·컨텍스트 엔지니어링 | 다음 작업에 어떤 자료를 왜 전달하는가? | **설명 가능** — `week7/proposal.md`(MVP·제약·AC), `context-pack.md`(다섯 항목·자료표), `review-handoff.md`(채택·거절 이유), 이 문서 | TTS 패키지·상단 높이 미정 | 12/14(월) `context-pack.md`의 자료표를 보지 않고 "10주차에 무엇을 왜 넘기는지" 1분 말하기 |
 
 ## 저장소에서 실제로 확인한 근거
 
@@ -49,7 +49,7 @@ info는 다섯 주차 모두 이 SDK가 `package:flutter/material.dart`를 depre
 2. **② 2주차 `flutter doctor -v` 출력 캡처가 비어 있습니다.** `week2/README.md` 1장이 "(직접 채우기)"로 남아 있어, 그 주차의 진단 근거가 문서만으로는 닫히지 않습니다.
 3. **③ 3주차 `lib/tmp_test.txt`와 미사용 `lib/study_goal_app.dart`의 정리 여부가 정해지지 않았습니다.** `tmp_test.txt`("hello / world")는 남아 있고, `study_goal_app.dart`의 `StudyGoal`은 앱(`lib/main.dart`)이 아니라 테스트만 import합니다.
 4. **④ 5·6주차 A/B 응답은 기록했지만 실행 검증은 아닙니다.** `PROMPT_COMPARISON.md`·`prompt_comparison.md`에 두 응답 원문 발췌·평가표·선택 이유를 2026-12-09에 넣었지만, 두 응답 모두 analyze·test를 실행하지 않고 받은 답변이라 응답 품질 비교이고 AC 칸은 `미검증`입니다.
-5. **⑤ 10주차 이후 구현은 착수됨(week10~13).** 2026-12-09에 `week10/`~`week13/`로 첫 화면·120초 제한시간·금액 계산 단위 테스트·기록을 만들었습니다(테스트 25개 통과). 이 7주차 문서는 기획까지입니다. 남은 것은 실기기·27인치 캡처, 시니어 관찰 0명, TTS·대면 창구·결제 안내, 김치찌개·돈까스 가격 확정입니다.
+5. **⑤ 10주차 이후 구현은 착수됨(week10~13).** 2026-12-09에 `week10/`~`week13/`로 카페 키오스크 화면·120초 제한시간·금액 계산 단위 테스트·기록을 만들었습니다(테스트 31개 통과 — 카페 화면으로 재설계한 뒤 기준). 이 7주차 문서는 기획까지입니다. 남은 것은 실기기·27인치 캡처, 시니어 관찰 0명, TTS·대면 창구·결제 안내, 실버 모드 1열 스크롤 부담 확인입니다. (김치찌개·돈까스 가격 확정은 카페 메뉴 6개·가격으로 해소됨)
 6. **1주차 제출물은 여전히 저장소에 없습니다.** 개념은 다시 읽으면 되지만 "그때 무엇을 제출했는지"는 확인할 수 없습니다.
 
 ## 가장 먼저 보완할 두 항목과 이유
