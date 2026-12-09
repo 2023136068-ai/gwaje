@@ -23,7 +23,7 @@
 | `analyze.txt` | `flutter analyze` | 1 | 오류 0 · 경고 0 · 정보 6 (모두 `deprecated_member_use`: 이 SDK가 `package:flutter/material.dart` 대신 `package:material_ui/material_ui.dart`를 쓰라고 알리는 정보 메시지) |
 | `analyze_no_fatal_infos.txt` | `flutter analyze --no-fatal-infos` | 0 | 같은 결과, 정보 메시지를 실패로 세지 않음 |
 | `format.txt` | `dart format lib test` | 0 | 4개 파일 형식 정리 |
-| `test.txt` | `flutter test --concurrency=1` | 0 | 21개 통과 (위젯 테스트 19 + 캡처 테스트 2) |
+| `test.txt` | `flutter test --concurrency=1` | 0 | 21개 통과 (위젯 테스트 19 + 캡처 테스트 2) — 13주차에 단위 테스트 4건을 더해 지금은 25개다(`../../week13/evidence/test_all.txt`) |
 | `golden_update.txt` | `flutter test --update-goldens test/golden_test.dart` | 0 | 위 PNG 4장 생성·갱신 |
 | `build_web.txt` | `flutter build web --release` | 0 | 웹 릴리스 빌드 성공(37.9초) — 앱이 실제 실행 대상으로 컴파일됨 |
 

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:silvermode_kiosk/models/menu_item.dart';
+import 'package:silvermode_kiosk/models/order_total.dart';
 import 'package:silvermode_kiosk/theme/kiosk_style.dart';
 import 'package:silvermode_kiosk/widgets/menu_card.dart';
 
@@ -185,10 +186,9 @@ class _KioskScreenState extends State<KioskScreen> {
     if (menu == null) {
       return '아직 고른 메뉴가 없습니다';
     }
-    final price = menu.price;
-    final priceLine = price == null
-        ? '가격 미정'
-        : '${formatWon(price * _quantity)}원';
+    // 금액 계산은 lib/models/order_total.dart의 순수 함수가 맡는다(13주차 단위 테스트 대상).
+    final int? total = totalPrice(menu, _quantity);
+    final priceLine = total == null ? '가격 미정' : '${formatWon(total)}원';
     // 가격은 둘째 줄에 둔다. 360 폭에서 한 줄에 넣으면 '·'만 앞 줄 끝에 남는다.
     return '선택한 메뉴: ${menu.name} $_quantity개\n$priceLine';
   }

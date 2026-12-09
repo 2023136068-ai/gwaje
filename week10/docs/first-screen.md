@@ -1,6 +1,6 @@
 # 첫 화면 구상과 확인 기록 — SilverMode Kiosk (10주차)
 
-작성자: 2023136068 강명진 · 확인 시점: 2026-12-09 · 갱신: 2026-12-09(12주차 무입력 제한시간 구현) · 대상 코드: `week10/` (`silvermode_kiosk`)
+작성자: 2023136068 강명진 · 확인 시점: 2026-12-09 · 갱신: 2026-12-09(13주차 금액 계산 분리·단위 테스트 추가) · 대상 코드: `week10/` (`silvermode_kiosk`)
 관련 문서: [`PRD.md`](PRD.md), `week7/proposal.md`, `week9/topic.md`
 
 ## 1. 화면 구상
@@ -36,8 +36,10 @@
 | `lib/screens/kiosk_screen.dart` | 첫 화면 전체. 상태 6개와 6개 동작, 무입력 제한시간 타이머, 위·아래 영역 조립 |
 | `lib/widgets/menu_card.dart` | 메뉴 카드 위젯 1개(두 모드가 공유) |
 | `lib/models/menu_item.dart` | `MenuItem` 모델, `formatWon`, 대표 메뉴 상수 4개 |
+| `lib/models/order_total.dart` | 금액 계산 순수 함수 `totalPrice(item, quantity)` — 화면·타이머를 읽지 않고 입력과 반환값만 있는 함수(13주차) |
 | `lib/theme/kiosk_style.dart` | 실버/일반 모드의 색·글자 크기·여백 상수와 글자 스타일 (규칙: 색·크기는 이 파일에서만 정의) |
 | `test/widget_test.dart` | AC1~AC5 위젯 테스트 19건 (AC1~AC4 13건 + 12주차 AC5 6건) |
+| `test/unit/order_total_test.dart` | `totalPrice()` 단위 테스트 4건 — 화면을 띄우지 않고 준비·실행·확인 주석을 달았다(13주차) |
 | `test/golden_test.dart` | 화면 캡처 6장을 만들고 비교하는 테스트 2건 |
 | `test/support/test_fonts.dart` | 캡처용 한글·아이콘 폰트 등록, 대비 계산 함수 |
 | `evidence/` | PNG 6장과 `flutter pub get/analyze/format/test/build` 로그 |
@@ -53,7 +55,7 @@
 | `_remainingSeconds` | int | 120에서 1씩 줄어 0이 되면 복귀. 입력이 있으면 120으로 되돌림. 계산값을 따로 저장하지 않고 이 값 하나로 관리 |
 | `_didTimeout` | bool | 무입력으로 돌아온 직후 `true`. 안내 줄 문구만 바꾸고, 다음 입력에서 `false` |
 
-- **핵심 함수:** `_toggleMode()`, `_onMenuTapped(menu)`(같은 카드면 +1, 다른 카드면 1부터), `_increaseQuantity()`, `_decreaseQuantity()`(1에서 호출되면 선택 해제), `_requestStaff()`, `_onIdleTick()`(1초마다 감소, 0이면 처음 화면 복귀, 직원 호출 뒤에는 멈춤), `_resetCountdown()`(입력마다 120초로), 계산값 `_selectedMenu`·`_summaryText`·`_isWarning`.
+- **핵심 함수:** `_toggleMode()`, `_onMenuTapped(menu)`(같은 카드면 +1, 다른 카드면 1부터), `_increaseQuantity()`, `_decreaseQuantity()`(1에서 호출되면 선택 해제), `_requestStaff()`, `_onIdleTick()`(1초마다 감소, 0이면 처음 화면 복귀, 직원 호출 뒤에는 멈춤), `_resetCountdown()`(입력마다 120초로), 계산값 `_selectedMenu`·`_summaryText`·`_isWarning`. **금액 계산만 `totalPrice()`(순수 함수, `lib/models/order_total.dart`)로 떼어 두었다**(13주차).
 - **타이머:** `Timer.periodic(Duration(seconds: 1))` 하나. `initState`에서 시작하고 `dispose`에서 취소한다. 시간을 주입할 수 있게 `KioskScreen(idleSeconds: 120, warningSeconds: 10)` 생성자 인자를 두었고, 테스트는 5초·2초 같은 짧은 값으로 확인한다.
 - **예시 데이터·메모리·저장:** 메뉴 4개는 코드 상수, 화면 상태는 메모리. 파일·DB·서버 저장 없음. 개인정보 수집 없음.
 
@@ -118,6 +120,7 @@
 | `flutter analyze --no-fatal-infos` | 0 | 같은 내용을 정보로만 표시(실패 처리 안 함) | `evidence/analyze_no_fatal_infos.txt` |
 | `dart format lib test` | 0 | 4개 파일 형식 정리(새 Dart 포매터 스타일) | `evidence/format.txt` |
 | `flutter test --concurrency=1` | 0 | **21개 통과** (위젯 테스트 19 + 캡처 테스트 2), 실패 0 | `evidence/test.txt` |
+| `flutter test --concurrency=1` (13주차 재실행) | 0 | **25개 통과** (위젯 19 + **단위 4** + 캡처 2), 실패 0. 캡처 비교 2건도 통과해 금액 계산을 옮긴 뒤 화면 PNG가 바뀌지 않았음을 확인 | [`../week13/evidence/test_all.txt`](../week13/evidence/test_all.txt) |
 | `flutter test --update-goldens test/golden_test.dart` | 0 | 캡처 6장 생성·비교 통과 | `evidence/golden_update.txt` |
 | `flutter build web --release` | 0 | 웹 릴리스 빌드 성공(35.4초) — 앱이 실제 실행 대상으로 컴파일됨 | `evidence/build_web.txt` |
 
@@ -139,6 +142,7 @@
 - **12주차: `pumpAndSettle`이 끝나지 않는 문제** — 1초마다 `setState`가 도는 타이머를 넣자 기존 위젯 테스트·캡처 테스트의 `pumpAndSettle()`이 영원히 기다리다 실패할 상황이 됐다. `pump()`와 `pump(Duration(...))`로 바꿔 시간을 직접 진행시켰다. 이 때문에 기존 테스트 5곳의 대기 방식을 고쳤고, 화면 동작은 바꾸지 않았다.
 - **12주차: 직원 호출 중 화면이 초기화되는 문제(테스트에서 발견)** — 처음에는 호출 여부와 상관없이 120초가 지나면 초기화했다. 테스트를 쓰다가 "직원을 부른 뒤 기다리는 동안 화면이 사라지고 호출 기록도 지워진다"는 것을 확인해, `_onIdleTick()`에서 호출 중이면 시간을 세지 않도록 고쳤다(PRD 7장에 결정 기록).
 - **12주차: 안내 띠 문구 폭 확인** — '곧 처음 화면으로 돌아갑니다'가 24pt에서 279px여서 360 폭(여백 제외 324px)에 한 줄로 들어간다. 넘치면 두 줄로 늘어나 띠 높이(58)를 넘기므로 폰트 실측값으로 미리 확인했고, 캡처에서도 한 줄로 나온다.
+- **13주차: 금액 계산을 함수로 옮길 때** — `_summaryText`가 쓰던 `price * _quantity`를 `totalPrice(menu, _quantity)`로 바꾸기만 하고 화면·문구는 손대지 않았다. 값이 같다는 것은 위젯 테스트 AC2(1개 9,000원 → 2개 18,000원)와 캡처 비교(`ac2_selected.png`)가 그대로 통과하는 것으로 확인했다. 가격이 없는 메뉴는 함수가 `null`을 돌려주고 화면이 '가격 미정'으로 표시하므로, 이전 동작(임의의 숫자를 만들지 않음)이 유지된다.
 
 ## 6. 검증의 한계 (정직하게 남김)
 
