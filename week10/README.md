@@ -62,6 +62,7 @@ flutter test                                          :: 전체 테스트(14개)
 | `flutter pub get` | 성공 (종료 코드 0) |
 | `flutter analyze` | 오류 0 · 경고 0 · 정보 6(모두 `deprecated_member_use` 정보 메시지) → 종료 코드 1 · `--no-fatal-infos`는 0 |
 | `flutter test` | **14개 통과**(위젯 13 + 캡처 1), 실패 0 |
+| `flutter build web --release` | 성공 (종료 코드 0, 37.9초, `build/web` 생성) |
 | 화면 | AC1 첫 화면 · AC2 메뉴 선택 1→2→1 · AC3 일반 화면 전환 · AC4 직원 호출 안내 모두 통과 |
 
 ## 5. 남은 일

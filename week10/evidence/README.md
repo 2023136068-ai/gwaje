@@ -20,6 +20,7 @@
 | `analyze_no_fatal_infos.txt` | `flutter analyze --no-fatal-infos` | 0 | 같은 결과, 정보 메시지를 실패로 세지 않음 |
 | `test.txt` | `flutter test --concurrency=1` | 0 | 14개 통과 (위젯 테스트 13 + 캡처 테스트 1) |
 | `golden_update.txt` | `flutter test --update-goldens test/golden_test.dart` | 0 | 위 PNG 4장 생성·갱신 |
+| `build_web.txt` | `flutter build web --release` | 0 | 웹 릴리스 빌드 성공(37.9초) — 앱이 실제 실행 대상으로 컴파일됨 |
 
 `flutter test`를 기본(병렬) 설정으로 실행하면 이 작업 환경의 `/tmp`(128MB)가 부족해 테스트 컴파일러가
 `No space left on device`로 실패합니다. 그래서 `--concurrency=1`로 한 파일씩 실행해 14개 통과를 확인했습니다.

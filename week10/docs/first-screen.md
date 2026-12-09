@@ -108,6 +108,7 @@
 | `flutter analyze --no-fatal-infos` | 0 | 같은 내용을 정보로만 표시(실패 처리 안 함) | `evidence/analyze_no_fatal_infos.txt` |
 | `flutter test --concurrency=1` | 0 | **14개 통과** (위젯 테스트 13 + 캡처 테스트 1), 실패 0 | `evidence/test.txt` |
 | `flutter test --update-goldens test/golden_test.dart` | 0 | 캡처 4장 생성·비교 통과 | `evidence/golden_update.txt` |
+| `flutter build web --release` | 0 | 웹 릴리스 빌드 성공(37.9초) — 앱이 실제 실행 대상으로 컴파일됨 | `evidence/build_web.txt` |
 
 - **환경 제약(그대로 기록):** 기본(병렬) `flutter test`는 이 작업 환경의 `/tmp`(128MB)가 부족해 `No space left on device`로 실패했다. `--concurrency=1`로 실행해 14개 통과를 확인했고, 일반 PC에서는 기본 설정으로도 같은 테스트가 돈다.
 - **분석·검사·실행의 구분:** `flutter analyze`는 정적 분석, `flutter test`는 위젯을 실제로 그려 확인하는 자동 검사, PNG는 그 테스트가 렌더링한 결과다. **에뮬레이터·실기기 실행은 하지 않았다.**
