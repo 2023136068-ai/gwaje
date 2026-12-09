@@ -11,7 +11,7 @@
 | `lib/main.dart` | `starter_main.dart`의 `TODO(AC1)`~`TODO(AC3)`를 채운 “나의 할 일” 화면. 할 일 두 개의 완료·취소가 카드 표시와 상단 남은 수에 함께 반영된다. |
 | `STATE_CONTEXT_MAP.md` | 원본 상태(`_done`)와 계산값(`_remaining`)을 나눈 상태 계약, 이벤트→상태→UI 흐름도, 파일·화면·상태·데이터 지도 |
 | `CONTEXT_PACKET.md` | 목표·현재 코드·근거 자료·변경/금지 범위·AC·검증 계획·인계 |
-| `PROMPT_COMPARISON.md` | 같은 기능을 요청 A(맥락 없음)/B(컨텍스트 제공)로 비교하는 틀과 기록 방법 — **응답은 아직 미검증**(사용자가 실제 A/B를 해야 하는 항목) |
+| `PROMPT_COMPARISON.md` | 같은 기능을 요청 A(맥락 없음)/B(컨텍스트 제공)로 비교한 기록 — 두 응답 원문 발췌, 5개 기준 평가표, 관찰 결과, 다음 자료 조정. 2026-12-09 Pickle(돕는 비서), 모델 표시명 미표기. 두 응답 모두 analyze/test를 실행하지 않아 실행 결과는 미검증 |
 | `test/golden_test.dart` | 실제 앱 위젯(`TaskPage`)을 폰 크기로 띄워 AC1→AC2→AC2 역동작 화면을 PNG로 캡처하고, 상단 숫자·버튼 문구·아이콘을 expect로 검사하는 위젯 테스트 |
 | `evidence/ac1-initial.png`, `evidence/ac2-done.png`, `evidence/ac2-undone.png` | 위 테스트가 렌더링해 만든 화면 증거 3장(1080 x 2001 px). **에뮬레이터·실기기 캡처가 아니라 위젯 테스트 렌더링 캡처**다. |
 | `assets/fonts/NotoSansKR.ttf`, `assets/fonts/MaterialIcons-Regular.otf` | 캡처에서 한글과 아이콘이 네모로 그려지지 않게 하려고 테스트가 `FontLoader`/`loadFontFromList`로 읽는 폰트 자산. 앱 실행 시의 기본 폰트는 바꾸지 않는다. |
@@ -59,7 +59,7 @@ flutter test test/golden_test.dart                    :: 생성된 PNG와 화면
 | AC3 | 역동작으로 값·화면 원복(2→1→2) | 같은 `_toggleDone`이 `!`로 반전, `_remaining`이 매 build마다 재계산 | **확인 완료** — 세 캡처의 상단 숫자가 2 → 1 → 2이고 `ac2-undone.png`는 `ac1-initial.png`와 픽셀 단위로 같다(같은 MD5). |
 | AC4 | 계산 가능한 표시값을 원본으로 중복 저장하지 않음 | `_remaining`은 getter, `int` 필드로 저장하지 않음 | 완료(코드로 확인 가능) |
 | AC5 | 맥락 문서의 파일·제약·AC가 실제 프로젝트와 일치 | `STATE_CONTEXT_MAP.md`, `CONTEXT_PACKET.md` — 실제 이름 `_titles`, `_done`, `_remaining`, `_toggleDone`, `TaskPage`, `_TaskPageState` | 완료(문서) |
-| AC6 | 두 요청의 응답을 실제 관찰로 비교하고 미확인 구분 | `PROMPT_COMPARISON.md` | **미검증** — 두 대화를 아직 열지 않음(사용자가 직접 A/B를 해야 하는 항목이라 비워 둠) |
+| AC6 | 두 요청의 응답을 실제 관찰로 비교하고 미확인 구분 | `PROMPT_COMPARISON.md` | **완료(문서)** — 2026-12-09 두 대화의 응답으로 채움. 다만 두 응답 모두 실행하지 않았으므로 AC별 실행 결과는 미검증으로 구분 |
 | AC7 | 상태 기능·문서·화면 증거·분석 결과가 같은 기능을 가리킴 | 위 문서들 + `evidence/` + 아래 5번의 analyze 결과 | **완료** — 같은 `TaskPage`를 테스트로 렌더링한 캡처 3장과 analyze 출력이 갖춰짐 |
 
 ## 5. 실행 검증 결과
@@ -94,13 +94,13 @@ flutter test test/golden_test.dart                    :: 생성된 PNG와 화면
 
 | 항목 | 필요한 파일/기록 | 채우는 방법 | 지금 상태 |
 |---|---|---|---|
-| 요청 A/B 비교 | `PROMPT_COMPARISON.md`의 응답·평가 칸 | 수업 AI 도구에서 서로 독립된 새 대화 두 개로 “수정 계획만” 요청하고, `PROMPT_COMPARISON.md`의 “기록하는 방법”대로 적기 | **미검증** (지어내지 않음) |
+| 요청 A/B 비교 | `PROMPT_COMPARISON.md`의 응답·평가 칸 | 수업 AI 도구에서 서로 독립된 새 대화 두 개로 “수정 계획만” 요청하고, `PROMPT_COMPARISON.md`의 “기록하는 방법”대로 적기 | **완료** — 2026-12-09 응답 원문으로 채움(두 응답 모두 실행하지 않아 실행 결과는 미검증) |
 
-화면 증거 3장과 `flutter analyze` 결과는 5번에서 채웠다. 이 표에 남은 것은 A/B 비교 하나다.
+화면 증거 3장과 `flutter analyze` 결과는 5번에서, A/B 비교는 6번에서 채웠다. 이 표에 남은 항목은 없다. 실기기 화면으로 교체하는 일만 선택 사항으로 남아 있다(5번 마지막 항목).
 
 ## 7. 제출 설명 (네 문장)
 
 - **누가 상태를 소유하는가:** 화면 `TaskPage`의 `State`인 `_TaskPageState`가 원본 상태 `_done`을 소유하고, 남은 수 `_remaining`은 소유하지 않고 계산만 한다.
 - **AI에게 어떤 자료를 왜 제공했는가:** `CONTEXT_PACKET.md`(목표·제약·AC)와 `lib/main.dart`·`STATE_CONTEXT_MAP.md`(실제 이름)를 먼저 읽게 해서, 이미 끝난 AC4 구조(`_remaining` getter)를 다시 바꾸지 않고 실제 변수명에 맞는 계획만 받기 위해서다. 전체 플랫폼 골격과 강의자료는 이 기능의 상태·표시 로직을 바꾸지 않아 뺐다.
 - **실행 증거가 어느 AC를 확인하는가:** `ac1-initial.png`는 AC1과 AC3의 시작값 2, `ac2-done.png`는 AC2와 AC3의 2→1, `ac2-undone.png`는 AC2의 역동작과 AC3의 1→2를 확인한다. AC4·AC5는 화면이 아니라 코드와 문서로, AC7은 이 세 캡처와 `flutter analyze` 출력으로 확인한다.
-- **다음 수정에 무엇을 다시 읽어야 하는가:** `lib/main.dart`의 `_done`, `_remaining`, `_toggleDone`과 `STATE_CONTEXT_MAP.md`의 상태 계약을 다시 읽고, `CONTEXT_PACKET.md`의 “실패와 갱신” 표에 남은 미확인 항목(`PROMPT_COMPARISON.md`의 A/B 비교)부터 채운다.
+- **다음 수정에 무엇을 다시 읽어야 하는가:** `lib/main.dart`의 `_done`, `_remaining`, `_toggleDone`과 `STATE_CONTEXT_MAP.md`의 상태 계약을 다시 읽고, `CONTEXT_PACKET.md`의 “실패와 갱신” 표와 `PROMPT_COMPARISON.md`의 A/B 기록을 다시 본 뒤, 남은 미확인 항목(실기기 화면)부터 채운다.

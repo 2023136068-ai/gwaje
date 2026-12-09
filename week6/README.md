@@ -13,7 +13,7 @@
 | `test/golden_test.dart` | 같은 화면을 `flutter test`로 렌더해 상태별 PNG를 남기는 보조 테스트(직접 작성). `evidence/*.png`를 만든다. |
 | `tool_contract.md` | `도구_계약.md` 양식에 실제 값(경로·명령·종료 코드·로그)을 채운 계약과 실행 기록 |
 | `ac_check.md` | AC1–AC5 관측·통과 여부 표, 중복 클릭 전후 요청 횟수 표 |
-| `prompt_comparison.md` | 요청 A/B 비교 틀과 기록 방법 — **응답은 미검증(직접 실행해 채워야 함)** |
+| `prompt_comparison.md` | 요청 A/B 비교 — 2026-12-09 Pickle(돕는 비서), 모델 표시명 미표기로 받은 두 응답의 원문 발췌·기록표·선택한 요청과 이유, 그리고 조건과 한계. 두 응답 모두 실행하지 않아 AC1–AC5는 `미검증` |
 | `learning.md` | await 전후 상태 변화, Future/Stream 차이, 오류 처리, 검증의 한계, 동시성/병렬성, 선택 활동 실행 기록 |
 | `evidence/` | 상태별 렌더 캡처 6장, `analyze.txt`, `test.txt`와 종료 코드 파일, 캡처 목록 `README.md` |
 | 플랫폼 골격 | 5주차 프로젝트 구조를 복사해 `android/ ios/ web/ windows/ linux/ macos/ .metadata analysis_options.yaml .gitignore`를 두고 이름을 `week06_notice_app` / `week06NoticeApp` / `Week06 Notice App`으로 바꿨다. Android `MainActivity.kt`도 `com/example/week06_notice_app/`으로 옮겼다. |
@@ -66,7 +66,7 @@ flutter test
 | AC1–AC5의 실제 관측과 통과·실패·미검증 표시 | `ac_check.md` (관측값: 상태 enum 이름, 요청 횟수) |
 | 로딩·성공·실패·재시도 화면 | `evidence/ac2_loading.png`, `ac3_success.png`, `ac4_failure.png`, `ac5_retry.png` — **위젯 테스트 렌더링 캡처** |
 | 중복 클릭 전후 요청 횟수 | `ac_check.md`의 요청 횟수 표, `evidence/ac5_single.png`, `test/golden_test.dart`의 ‘AC5 · 로딩 중 연타’ 테스트 |
-| 실제 요청 A/B, 사용 모델, 응답 차이, 선택 이유 | `prompt_comparison.md` — **미검증**, 응답을 지어내지 않았다 |
+| 실제 요청 A/B, 사용 모델, 응답 차이, 선택 이유 | `prompt_comparison.md` — 2026-12-09 Pickle(돕는 비서), 모델 표시명 미표기. 선택한 요청 B와 이유 기록(두 응답의 변경 함수는 사실상 같고 차이는 설명·실패 문구) |
 | 도구 계약, analyze 원문과 종료 코드 | `tool_contract.md`, `evidence/analyze.txt`, `evidence/analyze-exit.txt` |
 | 자신의 설명: await 전후 상태, 오류 처리, 검증의 한계 | `learning.md` |
 | 개인 저장소와 제출 commit 링크 | https://github.com/2023136068-ai/gwaje/tree/main/week6 (commit SHA는 제출 시점 기록) |
@@ -108,7 +108,7 @@ Analyzing week6...
 | 항목 | 상태 | 채우는 방법 |
 |---|---|---|
 | 에뮬레이터·실기기에서의 실제 화면 | **미검증** | `cd week6 && flutter run -d chrome`(또는 실기기)로 실행해 같은 순서로 캡처 |
-| 요청 A/B 실제 응답과 비교 | **미검증** | `prompt_comparison.md`의 “기록하는 방법”대로 새 대화 두 개에서 A·B를 보내고 응답을 옮겨 적기 |
+| 요청 A/B 실제 응답과 비교 | **완료(2026-12-09 기록)** | `prompt_comparison.md` 2장. 두 응답 모두 파일 변경·명령 실행 없이 받은 답변이라 AC1–AC5는 `미검증`으로 남아 있음 |
 | 학생 PC(Windows·cmd)에서의 analyze 종료 코드 | **미검증** | 이 환경은 Linux·Flutter 3.50.2였다. 수업 환경에서 `flutter analyze`를 다시 실행해 종료 코드를 갱신 |
 | 1초 지연의 체감(실제 대기) | **미검증** | 테스트는 가상 시간(`pump(Duration)`)으로 진행하므로 실제 1초 벽시계 대기는 실행 화면에서 확인 |
 | 선택 활동(Stream·isolate) | 실행함(아래 `learning.md`) | 이 환경(Dart VM, Linux)에서 `dart run`으로 실행한 출력이며 학생 PC 실행은 아니다 |

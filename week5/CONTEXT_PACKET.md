@@ -41,12 +41,13 @@
 | 2026-12-09 17:38 (KST) | `flutter analyze` → **종료 코드 1**, 오류 0건·경고 0건·**정보 2건**: `'package:flutter/material.dart' is deprecated … Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre` (`lib/main.dart:1:1`, `test/golden_test.dart:14:1`) | 오류 0건(종료 코드 0) | ERROR·WARNING 없음. INFO 2건은 이 SDK 버전(3.50.2)의 deprecation 안내이고, 3.47 이전 SDK에는 이 lint가 없다. `import`를 `material_ui`로 바꾸면 일반 Flutter 3.2x/3.3x 환경에서 빌드가 깨지므로 바꾸지 않았다. | 사용 환경의 SDK에서 `flutter analyze`를 다시 실행해 확인. 오류·경고는 어느 SDK에서도 0건이어야 한다. |
 | 2026-12-09 17:39 (KST) | 화면 캡처 최초 시도: 한글은 정상, Material 아이콘이 `.notdef` 네모로 렌더링됨. 물리 1080x2000(@3x)에서만 발생하고 1999·2001·1081x2000에서는 정상. `FontLoader('MaterialIcons')`로는 이 환경에서 등록이 적용되지 않음 | 카드의 빈 동그라미/체크 아이콘 | 위젯 테스트 렌더러의 아이콘 글꼴 미등록 + 1080x2000 특이 케이스 | 아이콘 폰트를 자산으로 넣고 `dart:ui`의 `loadFontFromList`로 등록, 캡처는 물리 1080x2001로 1px 키워 회피(앱 코드·문구·숫자는 그대로) |
 | 2026-12-09 17:40 (KST) | `flutter test test/golden_test.dart` → 종료 코드 0, “All tests passed!”(1건). 캡처 3장 확인: 한글·아이콘 정상, 상단 숫자 2 → 1 → 2, `ac1-initial.png`와 `ac2-undone.png`는 동일 파일(MD5 `ce4379d8…`) | AC1·AC2·AC3 화면 일치 | 없음 | 증거를 `evidence/`에 두고 README·증거 README 표기를 실제 값으로 갱신 |
-| 2026-12-09 17:40 (KST) | `PROMPT_COMPARISON.md`의 A/B 응답 칸 | 두 대화의 실제 응답 비교 | 아직 대화를 열지 않음(사용자가 직접 해야 하는 항목) | 사용자가 수업 AI 도구에서 A/B를 실행한 뒤 관찰 칸을 채움 |
+| 2026-12-09 17:40 (KST) | `PROMPT_COMPARISON.md`의 A/B 응답 칸 | 두 대화의 실제 응답 비교 | 아직 대화를 열지 않음(사용자가 직접 해야 하는 항목) | 사용자가 수업 AI 도구에서 A/B를 실행한 뒤 관찰 칸을 채움 → 2026-12-09 18:20 행에서 채움 |
+| 2026-12-09 18:20 (KST) | `PROMPT_COMPARISON.md`의 A/B 응답 칸 | 서로 독립된 두 대화의 실제 응답 비교 | 응답·평가 칸을 실제 응답 원문으로 채움(Pickle(돕는 비서), 2026-12-09, 모델 표시명 미표기). 두 응답 모두 `flutter analyze`·`flutter test`를 실행하지 않았다고 밝힘 | **A/B 응답 기록 완료** — `PROMPT_COMPARISON.md` 참고. 다만 두 응답 모두 analyze/test를 실행하지 않았으므로 **응답 품질 비교이고 실행 결과 검증은 아님**. 남은 미확인 항목은 실기기 화면 |
 
 ## 다음 작업을 위한 인계
 
 - 완료한 AC: AC1·AC2·AC3(위젯 테스트로 화면 확인, 남은 수 2→1→2), AC4(계산값을 getter로만 둠), AC5(문서 이름이 실제 코드와 일치), AC7(같은 `TaskPage`의 캡처 3장 + analyze 출력).
-- 아직 미확인 또는 실패한 AC: AC6(`PROMPT_COMPARISON.md`의 A/B 응답 — 사용자가 두 대화를 실제로 열어야 함).
+- 아직 미확인 또는 실패한 AC: AC6의 **실행 결과** — A/B 응답은 2026-12-09에 기록 완료했고(`PROMPT_COMPARISON.md`), 두 응답 모두 analyze/test를 실행하지 않아 응답 품질 비교이고 실행 검증은 아니다. 남은 미확인 항목은 실기기 화면이다.
 - 선택한 상태 소유자와 근거: `_TaskPageState`. 화면 하나에 상태 하나, `setState`로만 갱신, 외부 패키지 없음.
 - 증거 파일과 분석 결과 위치: `week5/evidence/ac1-initial.png`, `ac2-done.png`, `ac2-undone.png`(위젯 테스트 렌더링 캡처, 1080x2001), 분석 결과는 `week5/README.md` 5번과 이 문서의 “실패와 갱신” 표.
-- 다음 한 행동: `PROMPT_COMPARISON.md`의 A/B 비교를 실제 응답으로 채우고, 실기기 화면이 필요하면 `flutter run` 후 같은 순서로 캡처해 `evidence/`의 같은 파일명을 교체한다.
+- 다음 한 행동: 실기기 화면이 필요하면 `flutter run` 후 같은 순서(초기 → 첫 항목 완료 → 취소)로 캡처해 `evidence/`의 같은 파일명을 교체한다. (`PROMPT_COMPARISON.md`의 A/B 응답은 2026-12-09에 채웠다.)
