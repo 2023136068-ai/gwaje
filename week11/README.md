@@ -11,6 +11,7 @@
 | 파일 | 내용 |
 | --- | --- |
 | [`dev-record.md`](dev-record.md) | 명세 5항목: ① 구현·수정한 사용자 행동 ② 상태·데이터와 지켜야 할 규칙 ③ 입력·기대·실제 결과 확인 기록 ④ 실패·미실행·미완료와 다음 작업 ⑤ 저장소·커밋 링크 |
+| [`presentation/SilverMode_Kiosk_강명진.pptx`](presentation/SilverMode_Kiosk_강명진.pptx) | 발표 슬라이드 (7장 PPTX, 핵심 기능·시연 영상 링크 포함) |
 | [`presentation/deck.pdf`](presentation/deck.pdf) | 중간발표 자료 — A4 가로 **3쪽**. 1쪽 주제·문제·핵심 가치·15주차 목표 / 2쪽 사용 장면·불편 과정·해결 전후(화면 캡처 2장 삽입) / 3쪽 핵심 흐름 3단계·구현 상태·15주차까지 |
 | [`presentation/deck.md`](presentation/deck.md) | 슬라이드 글, 발표 대본(쪽별 35~40초), 예상 질문 답, **발표 전 연습 체크리스트** |
 | [`presentation/make_deck.py`](presentation/make_deck.py) | `deck.pdf`를 만든 reportlab 스크립트(한글 폰트는 `week10/assets/fonts/NotoSansKR.ttf`) |
